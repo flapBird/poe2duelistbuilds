@@ -75,7 +75,7 @@ At level 6, pick up `Earthrend`. Hold `Bloodied Blade` to enter Ready Stance, th
 
 ### Levels 10 to 14
 
-At level 10 you can cut `Herald of Blood`. It reserves Spirit, so take it once you have some to spare. It grants 10% to 29% increased Magnitude of Bleeding you inflict as it levels.
+At level 10 you can cut `Herald of Blood`. It reserves Spirit, so take it once you have some to spare. It grants 10% to 26% increased Magnitude of Bleeding you inflict as it levels.
 
 Level 14 is the split.
 
@@ -108,7 +108,7 @@ The Cyclone route switches its clearing skill here. The bleed route can ignore i
 
 ### Level 26
 
-`Combat Frenzy` arrives as a spirit gem. It generates Frenzy Charges when your crowd control lands. Socket a Pin support into `Earthrend` and you have a steady supply for `Bloodied Blade`.
+`Combat Frenzy` arrives as a spirit gem. It grants a Frenzy Charge when you Freeze, Electrocute or Pin an enemy, but no more than once every 7 seconds or so at low gem levels, so treat it as a top-up rather than a supply. A Pin support in `Earthrend` gives it something to trigger.
 
 ### Passives and quest rewards in Act 2
 

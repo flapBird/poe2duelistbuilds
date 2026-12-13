@@ -26,8 +26,8 @@ Duelist skills in PoE2 are 23 new gems added in patch 1.0. Twenty-one are skill 
 | `Cyclone` | 22 | 15.5 mana per second | Channel to spin while moving. Takes on the element of the ground it crosses |
 | `Skewer` | 22 | 38 mana | Dash to a target and inflict Weakness, scaled by Heavy Stun |
 | `Slicing Winds` | 22 | 27 mana | Spend all Frenzy Charges to wrap your sword in wind for added Physical damage and Wind Blades |
-| `Blade Conduit` | 31 | 48 mana | A lightning nova through your sword that leaves Shocked Ground |
-| `Echoing Strikes` | 31 | 39 mana | Spend all Frenzy Charges. Afterimages repeat your next Strike |
+| `Blade Conduit` | 31 | 48 mana | A lightning nova through your sword that leaves Shocked Ground. Converts 100% of its Physical damage to Lightning |
+| `Echoing Strikes` | 31 | 39 mana | Spend all Frenzy Charges. One afterimage, plus one per charge spent, repeats your next Strike |
 | `Gladiator's Prowess` | 31 | 24 mana | A dual-sword whirl with a Bleeding explosion on Parried targets. Hold for Ready Stance |
 | `Bloodhound's Mark` | 31 | | Mark. Triggers when the target is Heavy Stunned or killed with enough Blood Loss |
 | `Worldcutter` | 41 | 65 mana | Channel into a cleave that gains area and damage per Stage |
@@ -133,7 +133,7 @@ Spirit gems reserve Spirit for a permanent effect. Five of them sit on the sword
 
 | Gem | Level | Cost | What it does |
 |---|---|---|---|
-| `Herald of Blood` | 10 | Spirit | 10% to 29% increased Magnitude of Bleeding you inflict |
+| `Herald of Blood` | 10 | Spirit | 10% to 26% increased Magnitude of Bleeding you inflict |
 | `Arcane Parry` | 10 | 30 Spirit | Charges Parry over time. Fully imbued in 4 seconds, it adds 4 metres of Parry range and an Arcane Wave that inflicts Parried in a 4-metre radius |
 | `Seething Metal` | 10 | 30 Spirit | Turns nearby Buried Blades into floating swords that fire when you act from Ready Stance |
 | `War Banner` | 10 | Spirit | A banner you plant for 100 Glory. Lasts 10 seconds |
@@ -145,6 +145,7 @@ Support gem tiers are tied to **item level**, not character level. These are the
 
 | Support | Tier | What it does |
 |---|---|---|
+| `Brutality` | 1 | 25% of damage gained as extra Physical damage, 50% less Elemental damage. A pure Physical build loses nothing |
 | `Shattering Parry` | 1 | Supported skills Break Armour when they inflict Parried |
 | `Defensive Stance` | 2, item level 16 | Entering Ready Stance with supported skills grants Guard for 4 seconds |
 | `Cleaving Stance` | 3, item level 33 | Skills used from the supported Ready Stance have 25% increased Area of Effect |

@@ -99,12 +99,12 @@ This is the setup most launch-week guides converge on: a two-handed sword Duelis
 | Clear | `Cyclone` | Your mapping skill |
 | Single target | `Worldcutter` | Channel to stack stages, then release |
 | Ground | `Blade Conduit` | Lays Shocked Ground for Cyclone to cross |
-| Warcry | `Intimidate` | Intimidated enemies take 10% increased damage. Cyclone keeps its shockwave going while you spin |
-| Charges | `Blood Rage` | Generates Frenzy Charges |
+| Warcry | `Intimidate` | Intimidated enemies take 10% increased damage and deal 10% reduced damage for 8 seconds. Up to 5 empowered Attacks, each triggering a Shockwave |
+| Charges | `Blood Rage` | Consumes all your Rage; each point spent has a small chance of a Frenzy Charge |
 | Payoff | `Echoing Strikes` | Spends all Frenzy Charges so afterimages repeat your next Strike |
 | Stances | `Sand Scour`, `Bloodied Blade` | Enter Sand, Ready and Blood Stance |
 
-On the spirit side, `Herald of Ash` carries the early clear, `War Banner` is an option for boss damage, and `Trinity` becomes available once your spin deals two or more elements.
+On the spirit side, `Herald of Ash` carries the early clear, `War Banner` is an option for boss damage, and `Trinity` (level 58) turns a stream of elemental hits into ramping elemental damage.
 
 Keep a **buckler on your second weapon set** for `Parry`, and later a **dagger** for a movement skill on a third set.
 
@@ -114,7 +114,7 @@ Keep a **buckler on your second weapon set** for `Parry`, and later a **dagger**
 
 **Clearing from Sand Stance.** Spin to build Rage, use `Blood Rage` for charges, then `Blade Conduit`, `Sand Scour`, `Intimidate`, and spin again with disks flying.
 
-**Bosses.** `Blade Conduit`, spin for Rage, `Blood Rage`, `Echoing Strikes`, `Intimidate`, then channel `Worldcutter` to full stages and release. Its third stage is the big hit. `Echoing Strikes` has a long cooldown, so save it for rares and bosses.
+**Bosses.** `Blade Conduit`, spin for Rage, `Blood Rage`, `Echoing Strikes`, `Intimidate`, then channel `Worldcutter` to full stages and release. Each additional stage is 150% more damage, so the third is the big hit. `Echoing Strikes` has a long cooldown, so save it for rares and bosses.
 
 <aside class="callout callout--blood">
 <span class="callout__label">Optional</span>

@@ -25,7 +25,7 @@ It is also the build least hurt by patch 1.0's rework. Bleeding got stronger, an
 | Base duration on monsters | 5 seconds | 8 seconds |
 | Inflicting it from the passive tree | Possible | Removed, along with Incision |
 | Bleed support gems | Bleed I to IV, Incision | No longer obtainable |
-| `Herald of Blood` | 43% to 59% chance to Aggravate Bleeding | 10% to 29% increased Magnitude of Bleeding you inflict |
+| `Herald of Blood` | 43% to 59% chance to Aggravate Bleeding | 10% to 26% increased Magnitude of Bleeding you inflict |
 
 The trade is clear. You can no longer assemble bleed from random passives and supports. You bring skills that Bleed by design and scale their Magnitude.
 
@@ -54,7 +54,7 @@ That cap matters in play. A boss at full Life has no Blood Loss to consume, howe
 | `Perforate` | 14 | Main damage. Inflicts Bleeding | The drill has 400% more Magnitude of Bleeding inflicted, hits every 0.15 seconds and is 3.2 metres long |
 | `Rending Dash` | 14 | Spends Blood Loss | Targets Lose Life equal to 35% to 50% of consumed Blood Loss. Culls, and grants 1 to 3 Frenzy Charges per kill |
 | `Haemorrhage` | 6 | Makes Bleeding land early | Ruptures Bleeding equal to 200% of Physical Hit damage, 400% on the Final Strike |
-| `Herald of Blood` | 10 | Scaling | 10% to 29% increased Magnitude of Bleeding you inflict |
+| `Herald of Blood` | 10 | Scaling | 10% to 26% increased Magnitude of Bleeding you inflict. Reserves 30 Spirit |
 | `Bloodied Blade` | 1 | Stance entry | Hold for Ready Stance. Consuming Parried or a Frenzy Charge gives Blood Stance |
 | `Bloodhound's Mark` | 31 | Single target | Triggers when the target is Heavy Stunned or killed with enough Blood Loss |
 
@@ -129,9 +129,13 @@ The [Master-at-Arms](/master-at-arms/) is the bleed build's ascendancy. Take the
 | Rupture | `Haemorrhage` | |
 | Stance | `Bloodied Blade` | Optional |
 | Mark | `Bloodhound's Mark` | From level 31 |
-| Spirit | `Herald of Blood` | Needs reserved Spirit. Look for it on body armour |
+| Spirit | `Herald of Blood` | Reserves 30 Spirit. Look for it on body armour |
 
 Patch 1.0 removed the old Bleed supports, so you scale with Physical damage, Attack Speed and gem levels.
+
+**`Herald of Blood`** earns its 30 Spirit on clears. Every enemy with Blood Loss you kill explodes for flat Physical damage, 14 to 107 depending on gem level, plus 15% of the Blood Loss it had. The blast is 1.5 metres wide and cannot be evaded, and it does not use your weapon, so it stays relevant even when your sword lags.
+
+**`Brutality`** is the support that follows from that. It is a Tier 1 support: 25% of your damage is gained as extra Physical damage, and supported skills deal 50% less Elemental damage. A bleed Duelist does no Elemental damage to lose, and Bleeding Magnitude is calculated from the Physical damage of the hit, so it is close to a free 25% more damage.
 
 The one support worth planning around is **Wind Blades**. It supports melee attacks with bladed weapons and makes them store a share of each hit's Physical damage on the target, up to ten stacks. After 2 seconds the blades release. `Rending Dash` releases them at once, as though they held 300% to 375% more. It is a Tier 5 support that starts dropping around item level 55, so it is a maps upgrade rather than a leveling one.
 

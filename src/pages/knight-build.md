@@ -111,7 +111,7 @@ The enhancement lasts 6 seconds after you leave the blood, so keep a fresh field
 | Warcry | `Intimidate` | Enemies take 10% increased damage |
 | Charges | `Blood Rage` | Frenzy Charges, so you skip the Parry |
 | Banner | `War Banner` | Your Glory spend and your Blood Fields |
-| Spirit | `Herald of Blood` | 10% to 29% increased Magnitude of Bleeding you inflict |
+| Spirit | `Herald of Blood` | 10% to 26% increased Magnitude of Bleeding you inflict |
 
 `Cyclone` has 35% less Attack Speed while dual wielding, so a two-handed sword is the usual choice. The [Cyclone build guide](/cyclone/) has the full gem breakdown and the level 22 unlock.
 
