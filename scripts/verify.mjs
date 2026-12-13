@@ -111,13 +111,20 @@ for (const file of htmlFiles) {
     const src = tag.match(/\ssrc="([^"]+)"/)?.[1];
     if (src && src.startsWith('/') && !resolveHref(src)) fail(file, `<img> points at a missing file: ${src}`);
   }
+  // Analytics is injected at runtime behind a hostname check; a static third-party <script src>
+  // here would fire on localhost and previews too.
+  for (const tag of html.match(/<script[^>]*\ssrc="[^"]+"/g) ?? []) {
+    if (!/\ssrc="\/_astro\//.test(tag)) fail(file, `third-party script shipped as a static tag: ${tag.slice(0, 80)}`);
+  }
+  if (!/window\.location\.hostname/.test(html)) fail(file, 'missing the analytics hostname guard');
+
   const ogImage = head.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
   if (ogImage?.startsWith(SITE) && !resolveHref(ogImage.slice(SITE.length))) {
     fail(file, `OG image is missing from the output: ${ogImage}`);
   }
 
   const url = toUrl(file);
-  if (url !== '/' && url !== '/404.html') {
+  if (url !== '/' && url !== '/404.html' && url !== '/privacy/') {
     const emblem = main.match(/<img\b[^>]*class="[^"]*head__emblem[^"]*"[^>]*>/)?.[0];
     if (!emblem) fail(file, 'guide page has no emblem in its header');
     else if (!describesImage(emblem)) fail(file, 'header emblem has empty alt text');

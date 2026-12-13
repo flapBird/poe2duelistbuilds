@@ -1,0 +1,34 @@
+---
+// Analytics loader. The guard has to run in the browser, not at build time: this is a static
+// site, so one build of the same HTML is served from localhost, from preview URLs and from
+// production. Nothing is injected unless the hostname is one of the production hosts, which
+// means local development and tests make no third-party request at all.
+---
+
+<script is:inline>
+  (() => {
+    const productionHosts = ['poe2duelistbuilds.wiki', 'www.poe2duelistbuilds.wiki'];
+    if (!productionHosts.includes(window.location.hostname)) return;
+
+    // Google Tag Manager. The GA4 tag itself is configured inside the GTM-MLKZB85W container.
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag('js', new Date());
+
+    const gtm = document.createElement('script');
+    gtm.async = true;
+    gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MLKZB85W';
+    document.head.appendChild(gtm);
+
+    // pvuv visitor counter.
+    const pvuv = document.createElement('script');
+    pvuv.defer = true;
+    pvuv.src = 'https://www.pvuv.ai/f.js';
+    pvuv.dataset.site = '3j4ogXps';
+    pvuv.dataset.api = 'https://in.pvuv.ai';
+    document.head.appendChild(pvuv);
+  })();
+</script>

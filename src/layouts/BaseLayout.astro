@@ -3,6 +3,7 @@ import '@fontsource/cinzel/600.css';
 import '@fontsource/cinzel/700.css';
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
 import Header from '../components/Header.astro';
 import { SITE } from '../data/site';
 
@@ -47,6 +48,7 @@ const schemas = Array.isArray(schema) ? schema : [schema];
     <meta name="theme-color" content="#0f0e0b" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <Analytics />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.name} />

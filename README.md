@@ -1,6 +1,6 @@
 # poe2duelistbuilds.wiki
 
-面向 `poe2 duelist builds` 的英文内容站，覆盖 Path of Exile 2 决斗者（Duelist）的构筑、升级、升华与技能。纯静态生成，页面不向浏览器发送任何 JavaScript。
+面向 `poe2 duelist builds` 的英文内容站，覆盖 Path of Exile 2 决斗者（Duelist）的构筑、升级、升华与技能。纯静态生成，没有打包的客户端 JS；唯一的内联脚本是按域名守卫的统计加载器（见下文）。
 
 ## 关键词布局
 
@@ -83,6 +83,19 @@ scripts/verify.mjs  构建后的产物校验
 - **徽章**：`src/assets/emblems/<slug>.svg`，内页用同名 slug 自动匹配并显示在标题区，首页卡片直接复用。新增页面时画一枚同名 SVG 即可，`alt` 写在 `pages.ts` 的 `emblemAlt`。徽章是 SVG，Astro 不做转换，由 `Emblem.astro` 输出普通 `<img>`（尺寸靠 CSS 控制，不重复生成多份文件）。
 - **改标题/描述/主词**：编辑 `src/data/pages.ts`。
 - **新增页面**：在 `pages.ts` 注册一条，新建同名 `.md`，按需在 `faqs.ts` 加 FAQ。
+
+## 统计与隐私
+
+统计脚本在 `src/components/Analytics.astro`，由 `BaseLayout.astro` 放进 `<head>`：
+
+- **Google Tag Manager** `GTM-MLKZB85W`（GA4 的配置在 GTM 容器里做）
+- **pvuv** `https://www.pvuv.ai/f.js`，`data-site="3j4ogXps"`，`data-api="https://in.pvuv.ai"`
+
+守卫是运行时判断，不是构建期：静态站本地和生产共用同一份 HTML，所以脚本只在 `poe2duelistbuilds.wiki` 和 `www.poe2duelistbuilds.wiki` 上注入。`localhost`、`127.0.0.1`、`::1`、`*.local`、私有网段、`file:` 以及 Cloudflare 预览域名（`*.pages.dev`）都不会创建脚本、不会发出任何第三方请求。因为白名单在脚本里，换域名时要同步改 `Analytics.astro` 的 `productionHosts`。
+
+`scripts/verify.mjs` 会拦两件事：页面里出现写死的第三方 `<script src>`（绕过守卫），以及缺少 hostname 守卫。
+
+隐私披露在 `/privacy/`（页脚有入口），说明了两项统计各自收集什么、测试环境为什么不触发、以及怎么退出。改动统计方案时同步更新该页和页脚日期。
 
 ## 内容时效
 

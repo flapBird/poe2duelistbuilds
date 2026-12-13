@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import Icon from '../components/Icon.astro';
+
+const title = 'Privacy and Analytics | PoE2 Duelist Builds';
+const description =
+  'Which analytics this site loads, what they collect, and why the scripts stay switched off on localhost, previews and other test hosts.';
+---
+
+<BaseLayout title={title} description={description} path="/privacy/">
+  <div class="narrow privacy">
+    <header class="head">
+      <p class="eyebrow">Site · Legal</p>
+      <h1>Privacy and analytics</h1>
+      <p class="lead">
+        This is a static fan guide: no accounts, no comments, no forms, no advertising. Two analytics
+        scripts run on the live site, and both are switched off everywhere else.
+      </p>
+      <div class="meta">
+        <span><Icon name="clock" size={15} /> 2 min read</span>
+        <span>Updated <time datetime={SITE.updated}>{SITE.updatedLabel}</time></span>
+      </div>
+    </header>
+
+    <article class="prose">
+      <h2>What runs on the live site</h2>
+
+      <p>Two third-party scripts are loaded on <strong>poe2duelistbuilds.wiki</strong> and its <code>www</code> host only:</p>
+
+      <ul>
+        <li><strong>Google Tag Manager</strong>, container <code>GTM-MLKZB85W</code>, which loads Google Analytics 4.</li>
+        <li><strong>pvuv</strong>, a visitor counter loaded from <code>pvuv.ai</code> with site ID <code>3j4ogXps</code>.</li>
+      </ul>
+
+      <h2>Google Tag Manager and Google Analytics 4</h2>
+
+      <p>
+        GA4 records the pages you view, sessions, approximate location derived from your IP address at city
+        level, device and browser type, the page that referred you, and interactions such as clicks on links.
+        Google sets first-party cookies named <code>_ga</code> and <code>_ga_*</code> to tell repeat visits
+        apart. The data is processed by Google; see the <a href="https://policies.google.com/privacy" rel="noopener">Google privacy policy</a>.
+      </p>
+
+      <h2>pvuv</h2>
+
+      <p>
+        pvuv is a third-party traffic counter. It receives the page you are viewing plus standard request
+        data: IP address, browser user agent and referrer. Its own policy applies; see <a href="https://www.pvuv.ai" rel="noopener">pvuv.ai</a>.
+      </p>
+
+      <h2>Where the scripts do not run</h2>
+
+      <p>
+        The loader checks the hostname in your browser and only injects the two scripts on the production
+        hosts. On <code>localhost</code>, <code>127.0.0.1</code>, <code>::1</code>, <code>*.local</code>,
+        private network addresses, <code>file:</code> pages and Cloudflare preview URLs, no analytics
+        script is created and no request is made to either service.
+      </p>
+
+      <h2>What is not collected</h2>
+
+      <p>
+        There are no accounts, sign-ups, comment forms or newsletter, so the site never receives a name or an
+        email address from you. Nothing here is used for advertising, and no data is sold.
+      </p>
+
+      <h2>How to opt out</h2>
+
+      <ul>
+        <li>Block third-party scripts with a browser extension or content blocker; both services stay silent.</li>
+        <li>Install Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Analytics opt-out browser add-on</a>.</li>
+        <li>Clear the site's cookies to reset the <code>_ga</code> identifiers.</li>
+      </ul>
+
+      <h2>Changes to this page</h2>
+
+      <p>
+        If the analytics setup changes, this page changes with it and the date above moves. Build notes and
+        source dates for the guides themselves are on each guide, and the site's <a href="/">homepage</a> lists all of them.
+      </p>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .privacy {
+    padding-block: 1.6rem 4rem;
+  }
+
+  .head {
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .head h1 {
+    margin-top: 0.7rem;
+    font-size: clamp(1.9rem, 1.3rem + 1.8vw, 2.5rem);
+  }
+
+  .lead {
+    margin-top: 1rem;
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.18rem);
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  .head .meta {
+    margin-top: 1rem;
+  }
+
+  .prose {
+    padding-top: 1.6rem;
+  }
+</style>
