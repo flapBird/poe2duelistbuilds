@@ -1,0 +1,164 @@
+---
+/**
+ * The three Duelist stances. Wording follows the 1.0 gem text: a stance skill is held after
+ * use, and what it consumed on the way in decides which stance you land in.
+ */
+---
+
+<div class="stances">
+  <article class="stance stance--ready">
+    <h3 class="stance__name"><span class="dot"></span>Ready Stance</h3>
+    <p class="stance__role">Your default footing</p>
+    <dl class="stance__facts">
+      <div>
+        <dt>How you enter</dt>
+        <dd>Hold <span class="gem">Bloodied Blade</span> or <span class="gem">Sand Scour</span> after using it.</dd>
+      </div>
+      <div>
+        <dt>What it does</dt>
+        <dd>
+          Changes each sword skill. <span class="gem">Charged Slash</span> becomes a spinning slash with
+          chaining projectiles, <span class="gem">Perforate</span> and <span class="gem">Haemorrhage</span> skip
+          to their Final Strike, and <span class="gem">Earthrend</span> raises a line of blades.
+        </dd>
+      </div>
+    </dl>
+  </article>
+
+  <article class="stance stance--sand">
+    <h3 class="stance__name"><span class="dot"></span>Sand Stance</h3>
+    <p class="stance__role">Blind and control</p>
+    <dl class="stance__facts">
+      <div>
+        <dt>How you enter</dt>
+        <dd>
+          Heavy-stun an enemy with <span class="gem">Sand Scour</span>, or let it consume a Frenzy Charge, then hold it.
+        </dd>
+      </div>
+      <div>
+        <dt>What it does</dt>
+        <dd>
+          Sends sand disks flying from your skills. <span class="gem">Cyclone</span> throws a disk every
+          0.33 seconds for the first six seconds of its channel.
+        </dd>
+      </div>
+    </dl>
+  </article>
+
+  <article class="stance stance--blood">
+    <h3 class="stance__name"><span class="dot"></span>Blood Stance</h3>
+    <p class="stance__role">Bleed and damage over time</p>
+    <dl class="stance__facts">
+      <div>
+        <dt>How you enter</dt>
+        <dd>
+          Parry and hit the parried enemy with <span class="gem">Bloodied Blade</span>, or spend a Frenzy
+          Charge, then hold it.
+        </dd>
+      </div>
+      <div>
+        <dt>What it does</dt>
+        <dd>
+          Adds bleeding and blood waves. Blood-Enhanced <span class="gem">Cyclone</span> inflicts Bleeding
+          and sends out a wave every 0.62 seconds; <span class="gem">Worldcutter</span> leaves Blood Ground.
+        </dd>
+      </div>
+    </dl>
+  </article>
+</div>
+
+<p class="stances__note">
+  Using another skill ends the stance, with two exceptions: Warcries and Marks keep it, and <span class="gem"
+    >Rending Dash</span
+  > can be used from Ready Stance without breaking it.
+</p>
+
+<style>
+  .stances {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .stance {
+    --c: var(--ready);
+    --wash: var(--ready-wash);
+    position: relative;
+    padding: 1.3rem 1.35rem 1.35rem;
+    border: 1px solid color-mix(in srgb, var(--c) 26%, var(--line));
+    border-top: 2px solid var(--c);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--wash), transparent 55%), var(--bg-2);
+  }
+
+  .stance--sand {
+    --c: var(--sand);
+    --wash: var(--sand-wash);
+  }
+
+  .stance--blood {
+    --c: var(--blood);
+    --wash: var(--blood-wash);
+  }
+
+  .stance__name {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+
+  .dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent);
+  }
+
+  .stance__role {
+    margin-top: 0.2rem;
+    font-size: 0.86rem;
+    color: var(--c);
+    font-weight: 600;
+  }
+
+  .stance__facts {
+    margin: 0.95rem 0 0;
+    font-size: 0.94rem;
+  }
+
+  .stance__facts div + div {
+    margin-top: 0.7rem;
+  }
+
+  .stance__facts dt {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .stance__facts dd {
+    margin: 0.2rem 0 0;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+
+  .stances__note {
+    margin-top: 1.1rem;
+    font-size: 0.92rem;
+    color: var(--ink-3);
+    max-width: 72ch;
+  }
+
+  @media (max-width: 860px) {
+    .stances {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

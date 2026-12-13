@@ -1,0 +1,201 @@
+---
+import type { Build } from '../data/builds';
+import Icon from './Icon.astro';
+
+interface Props {
+  build: Build;
+  headingLevel?: 'h2' | 'h3';
+  /** Hides the blurb for dense layouts. */
+  compact?: boolean;
+}
+
+const { build, headingLevel = 'h3', compact = false } = Astro.props;
+const Title = headingLevel;
+---
+
+<article class:list={['bcard', `bcard--${build.tone}`, build.featured && 'bcard--featured']}>
+  <div class="bcard__chips">
+    <span class:list={['chip', build.ascendancy === 'Knight' ? 'chip--ready' : 'chip--sand']}>
+      {build.ascendancy}
+    </span>
+    <span class:list={['chip', `chip--${build.tone}`]}>{build.damage}</span>
+    {
+      build.featured && (
+        <span class="chip">
+          <Icon name="star" size={12} /> League start pick
+        </span>
+      )
+    }
+  </div>
+
+  <Title class="bcard__title">
+    <a href={build.href}>{build.name}</a>
+  </Title>
+  <p class="bcard__tagline">{build.tagline}</p>
+  {!compact && <p class="bcard__blurb">{build.blurb}</p>}
+
+  <dl class="bcard__stats">
+    <div>
+      <dt>League start</dt>
+      <dd class:list={['rate', `rate--${build.leagueStart.toLowerCase()}`]}>{build.leagueStart}</dd>
+    </div>
+    <div>
+      <dt>Online</dt>
+      <dd>{build.online}</dd>
+    </div>
+    <div>
+      <dt>Weapon</dt>
+      <dd>{build.weapon}</dd>
+    </div>
+    <div>
+      <dt>Buttons</dt>
+      <dd>{build.buttons}</dd>
+    </div>
+  </dl>
+
+  <p class="bcard__core">{build.core.join(' · ')}</p>
+  <span class="bcard__more">Full build guide <Icon name="arrow" size={14} /></span>
+</article>
+
+<style>
+  .bcard {
+    --c: var(--gold);
+    --wash: var(--gold-wash);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.3rem 1.35rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .bcard--blood {
+    --c: var(--blood);
+    --wash: var(--blood-wash);
+  }
+
+  .bcard--sand {
+    --c: var(--sand);
+    --wash: var(--sand-wash);
+  }
+
+  .bcard--ready {
+    --c: var(--ready);
+    --wash: var(--ready-wash);
+  }
+
+  .bcard--featured {
+    border-color: color-mix(in srgb, var(--c) 55%, var(--line));
+    background: linear-gradient(180deg, var(--wash), transparent 45%), var(--bg-2);
+  }
+
+  .bcard:hover {
+    border-color: color-mix(in srgb, var(--c) 75%, white 10%);
+    transform: translateY(-2px);
+  }
+
+  .bcard__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .bcard__title {
+    margin-top: 0.85rem;
+    font-size: 1.3rem;
+    line-height: 1.25;
+  }
+
+  /* The title link stretches over the card so the whole card is clickable. */
+  .bcard__title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .bcard__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .bcard__tagline {
+    margin-top: 0.15rem;
+    color: var(--c);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .bcard__blurb {
+    margin-top: 0.7rem;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .bcard__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem 1rem;
+    margin: 1.05rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.86rem;
+  }
+
+  .bcard__stats dt {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .bcard__stats dd {
+    margin: 0.1rem 0 0;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .rate--best {
+    color: #a5dba9;
+  }
+
+  .rate--good {
+    color: var(--gold-2);
+  }
+
+  .rate--fair {
+    color: var(--ink-2);
+  }
+
+  .bcard__core {
+    margin-top: 0.85rem;
+    margin-bottom: 0.4rem;
+    color: var(--ink-3);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  /* Pushed to the bottom of the card so rows of cards line up. */
+  .bcard__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: auto;
+    padding-top: 0.9rem;
+    color: var(--gold-2);
+    font-weight: 700;
+    font-size: 0.86rem;
+  }
+
+  .bcard:hover .bcard__more {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

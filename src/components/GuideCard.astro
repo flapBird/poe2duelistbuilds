@@ -1,0 +1,85 @@
+---
+import type { Guide } from '../data/pages';
+
+interface Props {
+  guide: Guide;
+}
+
+const { guide } = Astro.props;
+---
+
+<article class="gcard">
+  <p class="gcard__group">{guide.group}</p>
+  <h3 class="gcard__title">
+    <a href={guide.path} aria-describedby={`${guide.slug}-blurb`}>{guide.title}</a>
+  </h3>
+  <p class="gcard__blurb" id={`${guide.slug}-blurb`}>{guide.summary}</p>
+  <span class="gcard__more">Read guide</span>
+</article>
+
+<style>
+  .gcard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.3rem 1.35rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .gcard:hover {
+    border-color: rgba(216, 169, 74, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .gcard__group {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .gcard__title {
+    margin-top: 0.5rem;
+    font-size: 1.12rem;
+    line-height: 1.35;
+  }
+
+  /* Stretch the title link over the whole card so the card is one click target. */
+  .gcard__title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .gcard__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .gcard__blurb {
+    margin-top: 0.6rem;
+    color: var(--ink-2);
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .gcard__more {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    color: var(--gold-2);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .gcard:hover .gcard__more {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

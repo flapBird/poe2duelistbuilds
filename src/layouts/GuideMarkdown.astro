@@ -1,0 +1,71 @@
+---
+import GuideShell from '../components/GuideShell.astro';
+import { FAQS } from '../data/faqs';
+import { getGuide } from '../data/pages';
+
+interface Frontmatter {
+  /** Slug of the page entry in src/data/pages.ts. */
+  guide: string;
+  /** One or two sentences shown directly under the H1. */
+  lead: string;
+}
+
+interface Props {
+  frontmatter: Frontmatter;
+}
+
+const { frontmatter } = Astro.props;
+const guide = getGuide(frontmatter.guide);
+
+const escapeAttr = (value: string) =>
+  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+const plainText = (html: string) => html.replace(/<[^>]+>/g, '').trim();
+
+/**
+ * Markdown emits bare <table> elements. This gives them the shared table style and a scroll
+ * container, and tags every cell with its column header so phones can stack rows as cards.
+ * Only tables with long text get that treatment; numeric tables stay scrollable tables.
+ */
+function prepareTable(table: string): string {
+  const headers = [...table.matchAll(/<th(?:\s[^>]*)?>([\s\S]*?)<\/th>/g)].map((match) =>
+    plainText(match[1]),
+  );
+  const cells = [...table.matchAll(/<td(?:\s[^>]*)?>([\s\S]*?)<\/td>/g)];
+  const longestCell = Math.max(0, ...cells.map((match) => plainText(match[1]).length));
+
+  // Short cells (a level, a cost) sit side by side when a row is stacked on a phone.
+  let labelled = table;
+  if (headers.some(Boolean)) {
+    labelled = table.replace(/<tr(?:\s[^>]*)?>([\s\S]*?)<\/tr>/g, (row, rowCells: string) => {
+      if (!rowCells.includes('<td')) return row;
+      let column = 0;
+      return row.replace(/<td(\s[^>]*)?>([\s\S]*?)<\/td>/g, (cell, attrs: string | undefined, content: string) => {
+        const label = headers[column++];
+        const short = plainText(content).length <= 10 ? ' class="cell--short"' : '';
+        return `<td${attrs ?? ''}${short}${label ? ` data-label="${escapeAttr(label)}"` : ''}>${content}</td>`;
+      });
+    });
+  }
+
+  const stack = longestCell > 36 ? ' table--stack' : '';
+  return `<div class="table-wrap"><table class="table${stack}">${labelled}</table></div>`;
+}
+
+let html = await Astro.slots.render('default');
+html = html.replace(/<table>([\s\S]*?)<\/table>/g, (_match, table: string) => prepareTable(table));
+
+/** The table of contents is derived from the H2s so it can never drift from the body. */
+const toc = [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(([, id, text]) => ({
+  id,
+  text: plainText(text),
+}));
+
+const wordCount = plainText(html).split(/\s+/).filter(Boolean).length;
+const readingMinutes = Math.max(1, Math.round(wordCount / 225));
+const faq = FAQS[guide.slug] ?? [];
+---
+
+<GuideShell guide={guide} lead={frontmatter.lead} toc={toc} readingMinutes={readingMinutes} faq={faq}>
+  <Fragment set:html={html} />
+</GuideShell>

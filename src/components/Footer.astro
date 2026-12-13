@@ -1,0 +1,150 @@
+---
+import { GUIDES } from '../data/pages';
+import { SITE } from '../data/site';
+
+const builds = GUIDES.filter((guide) => guide.group === 'Builds');
+const classGuides = GUIDES.filter((guide) => guide.group === 'Class');
+const year = new Date(SITE.updated).getFullYear();
+---
+
+<footer class="ftr">
+  <div class="wrap ftr__grid">
+    <div class="ftr__about">
+      <p class="ftr__brand">PoE2 Duelist Builds</p>
+      <p>
+        Build notes and class guides for the Duelist in Path of Exile 2, written against the {SITE.patch}{' '}
+        launch patch and dated so you can tell how fresh they are.
+      </p>
+      <p class="ftr__legal">
+        Unofficial fan site. Path of Exile 2 and Grinding Gear Games are trademarks of Grinding Gear
+        Games. This site is not affiliated with or endorsed by Grinding Gear Games.
+      </p>
+    </div>
+
+    <nav class="ftr__col" aria-label="Duelist builds">
+      <p class="ftr__title">Duelist builds</p>
+      <ul>
+        {
+          builds.map((guide) => (
+            <li>
+              <a href={guide.path}>{guide.linkLabel}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav class="ftr__col" aria-label="Duelist class guides">
+      <p class="ftr__title">Class guides</p>
+      <ul>
+        {
+          classGuides.map((guide) => (
+            <li>
+              <a href={guide.path}>{guide.linkLabel}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap ftr__bottom">
+    <span>© {year} poe2duelistbuilds.wiki</span>
+    <span>
+      Last updated <time datetime={SITE.updated}>{SITE.updatedLabel}</time>
+    </span>
+  </div>
+</footer>
+
+<style>
+  .ftr {
+    margin-top: 3rem;
+    border-top: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 70%);
+    font-size: 0.92rem;
+  }
+
+  .ftr__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    padding-block: 3rem 2rem;
+  }
+
+  .ftr__about > p {
+    color: var(--ink-2);
+    max-width: 46ch;
+  }
+
+  .ftr__about > p + p {
+    margin-top: 0.75rem;
+  }
+
+  .ftr__brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+  }
+
+  .ftr__legal {
+    font-size: 0.8rem;
+    color: var(--ink-3) !important;
+    line-height: 1.6;
+  }
+
+  .ftr__title {
+    margin-bottom: 0.75rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-2);
+  }
+
+  .ftr__col ul {
+    list-style: none;
+  }
+
+  .ftr__col li + li {
+    margin-top: 0.35rem;
+  }
+
+  .ftr__col a {
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+
+  .ftr__col a:hover {
+    color: var(--gold-2);
+    text-decoration: underline;
+  }
+
+  .ftr__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-block: 1.1rem 1.4rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-3);
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 860px) {
+    .ftr__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .ftr__about {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .ftr__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,628 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BuildCard from '../components/BuildCard.astro';
+import Faq from '../components/Faq.astro';
+import GuideCard from '../components/GuideCard.astro';
+import Icon from '../components/Icon.astro';
+import StanceGrid from '../components/StanceGrid.astro';
+import { BUILDS, LEAGUE_START_ORDER } from '../data/builds';
+import { GUIDES, HOME_PATH } from '../data/pages';
+import { SITE } from '../data/site';
+import { faqSchema, itemListSchema, websiteSchema } from '../lib/schema';
+
+const title = 'PoE2 Duelist Builds: Best 1.0 League Starters & Guides';
+const description =
+  'The best PoE2 Duelist builds for patch 1.0: bleed Perforate, Cyclone, Squire Knight and more, with leveling, ascendancy, skills and gem setups.';
+
+const builds = [...BUILDS].sort(
+  (a, b) => LEAGUE_START_ORDER[a.leagueStart] - LEAGUE_START_ORDER[b.leagueStart],
+);
+
+const faq = [
+  {
+    q: 'What is the best PoE2 Duelist build for league start?',
+    a: 'The <a href="/duelist-bleed-build/">Perforate bleed build</a> on Master-at-Arms. Its core gems are all available by level 14, it clears with one skill, and it never asks you to land a Parry. If you would rather spin, <a href="/cyclone/">Cyclone</a> is a close second once you reach level 22.',
+  },
+  {
+    q: 'Is the Duelist a good first class in PoE2?',
+    a: 'It is strong from the campaign onward, but it is not the simplest class at launch. The kit leans on stance swaps and Parry timing, and several builds use four or more buttons. The bleed build sidesteps most of that, which is why we point new Duelist players at it first.',
+  },
+  {
+    q: 'Which Duelist ascendancy is better, Knight or Master-at-Arms?',
+    a: 'For a first character, <a href="/master-at-arms/">Master-at-Arms</a>. Its choices, such as Blood of the Arena and Karui Artefacts, are strong on their own. The <a href="/knight-build/">Knight</a> is built around a Squire companion that needs its own weapon and armour, so it gets better once you have gear to spare.',
+  },
+  {
+    q: 'What level does the Duelist get Cyclone in PoE2?',
+    a: 'Cyclone is a Tier 7 skill gem that requires level 22. Its usual boss partner, Worldcutter, is Tier 11 and arrives at level 41. Until then you level with Bloodied Blade and Charged Slash, or with Perforate on the bleed path.',
+  },
+  {
+    q: 'What weapons does a Duelist use in PoE2?',
+    a: 'Swords: one-handed, two-handed, or dual wielded. Patch 1.0 added more than 40 sword bases for the class. A few skills insist on a setup: Blade Plunge needs a single two-handed sword, and Gladiator\'s Prowess needs two one-handed swords.',
+  },
+  {
+    q: 'Does a Duelist build have to use Parry?',
+    a: 'No. Parry sets up Bloodied Blade and Engage, but spending a Frenzy Charge triggers the same bonuses against any target. Builds that generate Frenzy Charges, including the bleed and Cyclone builds on this page, skip Parry entirely.',
+  },
+];
+
+const schema = [
+  websiteSchema(),
+  itemListSchema(
+    builds.map((build) => ({ name: build.name, path: build.href })),
+    'Duelist builds for patch 1.0',
+  ),
+  faqSchema(faq),
+];
+
+// Geometry for the stance ring in the hero.
+const point = (deg: number, r = 96) => {
+  const rad = ((deg - 90) * Math.PI) / 180;
+  return [120 + r * Math.cos(rad), 120 + r * Math.sin(rad)];
+};
+const arc = (start: number, end: number) => {
+  const [x1, y1] = point(start);
+  const [x2, y2] = point(end);
+  return `M${x1.toFixed(2)} ${y1.toFixed(2)} A96 96 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+};
+---
+
+<BaseLayout title={title} description={description} path={HOME_PATH} schema={schema}>
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">
+          Path of Exile 2 · Patch {SITE.patch} · Updated {SITE.updatedLabel}
+        </p>
+        <h1>{SITE.name}</h1>
+        <p class="hero__lead">
+          The Duelist arrived with the 1.0 launch on December 11, 2026, along with 23 new sword gems,
+          three stances and two ascendancies. These are the Duelist builds that hold up in the launch
+          patch, ranked by how early they come online and how many buttons they need.
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href="/duelist-bleed-build/">
+            Best league start: Bleed <Icon name="arrow" size={16} />
+          </a>
+          <a class="btn btn--ghost" href="/duelist-leveling/">Leveling guide</a>
+        </div>
+        <dl class="hero__facts">
+          <div>
+            <dt>Attributes</dt>
+            <dd>Strength / Dexterity</dd>
+          </div>
+          <div>
+            <dt>Weapons</dt>
+            <dd>One- and two-handed swords</dd>
+          </div>
+          <div>
+            <dt>Ascendancies</dt>
+            <dd>Knight · Master-at-Arms</dd>
+          </div>
+          <div>
+            <dt>Soonest build</dt>
+            <dd>Bleed, complete at level 14</dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="dial">
+        <div class="dial__ring">
+          <svg viewBox="0 0 240 240" width="240" height="240" aria-hidden="true">
+            <circle cx="120" cy="120" r="96" fill="none" stroke="var(--line)" stroke-width="14"></circle>
+            <g fill="none" stroke-width="14" stroke-linecap="round">
+              <path d={arc(-50, 50)} stroke="var(--ready)"></path>
+              <path d={arc(70, 170)} stroke="var(--sand)"></path>
+              <path d={arc(190, 290)} stroke="var(--blood)"></path>
+            </g>
+            <g stroke-linecap="round" transform="translate(120 120)">
+              <line x1="-30" y1="-30" x2="22" y2="22" stroke="var(--ink)" stroke-width="5"></line>
+              <line x1="30" y1="30" x2="42" y2="42" stroke="var(--gold)" stroke-width="5"></line>
+              <line x1="16" y1="28" x2="28" y2="16" stroke="var(--gold)" stroke-width="4.5"></line>
+              <line x1="30" y1="-30" x2="-22" y2="22" stroke="var(--ink)" stroke-width="5"></line>
+              <line x1="-30" y1="30" x2="-42" y2="42" stroke="var(--gold)" stroke-width="5"></line>
+              <line x1="-16" y1="28" x2="-28" y2="16" stroke="var(--gold)" stroke-width="4.5"></line>
+            </g>
+            <circle cx="120" cy="120" r="4.5" fill="var(--blood)"></circle>
+          </svg>
+        </div>
+        <figcaption class="dial__caption">
+          <span class="dial__title">The stance loop</span>
+          <span class="dial__row"><i class="dot dot--ready"></i><b>Ready</b> is your default</span>
+          <span class="dial__row"><i class="dot dot--sand"></i><b>Sand</b> on a heavy stun</span>
+          <span class="dial__row"><i class="dot dot--blood"></i><b>Blood</b> when you parry</span>
+          <a href="/duelist-guide/">How stances work <Icon name="arrow" size={14} /></a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="picks" aria-label="Quick picks">
+    <div class="wrap picks__grid">
+      <a class="pick" href="/duelist-bleed-build/">
+        <span class="pick__label">League start</span>
+        <span class="pick__name">Bleed Duelist</span>
+        <span class="pick__note">Complete at level 14. Two buttons.</span>
+      </a>
+      <a class="pick" href="/cyclone/">
+        <span class="pick__label">Easy mapping</span>
+        <span class="pick__name">Cyclone Duelist</span>
+        <span class="pick__note">One skill clears. Worldcutter kills bosses.</span>
+      </a>
+      <a class="pick" href="/knight-build/">
+        <span class="pick__label">Second character</span>
+        <span class="pick__name">Squire Knight</span>
+        <span class="pick__note">Give your hand-me-downs a job.</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="league-start">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">Choosing</p>
+          <h2>Which Duelist build should you league start with?</h2>
+        </div>
+      </div>
+
+      <div class="choose">
+        <div class="prose choose__text">
+          <p>
+            The Duelist is a Strength/Dexterity class that starts at the bottom of the passive tree beside
+            the Mercenary and fights with one- and two-handed swords. Its power comes from swapping
+            between three stances, so every Duelist build is really an answer to one question: which
+            skills do you empower, and what gets you into the right stance to use them?
+          </p>
+          <p>Three things decide whether a Duelist build suits a first character:</p>
+          <ul>
+            <li>
+              <strong>When it comes online.</strong> Bleed has its whole kit at level 14. Cyclone unlocks
+              at level 22, and its boss partner Worldcutter at 41.
+            </li>
+            <li>
+              <strong>How many buttons it needs.</strong> Bleed and Cyclone clear with one or two skills.
+              The Buried Blade combos want four or five.
+            </li>
+            <li>
+              <strong>How much gear it eats.</strong> The Knight's Squire wears its own weapon and armour,
+              so Squire builds get better as a second character.
+            </li>
+          </ul>
+          <p>
+            If you only want one <strong>PoE2 Duelist build</strong> for launch week, make it the
+            Perforate bleed build. If you have levelled a few characters already and want something
+            faster, go Cyclone.
+          </p>
+        </div>
+
+        <p class="compare__caption">Duelist builds compared at the 1.0 launch</p>
+        <div class="table-wrap">
+          <table class="table table--stack compare">
+            <thead>
+              <tr>
+                <th scope="col">Build</th>
+                <th scope="col">Ascendancy</th>
+                <th scope="col">Main skill</th>
+                <th scope="col">Online</th>
+                <th scope="col">Rotation</th>
+                <th scope="col">League start</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                builds.map((build) => (
+                  <tr>
+                    <td data-label="Build">
+                      <a href={build.href}>{build.name}</a>
+                    </td>
+                    <td data-label="Ascendancy">{build.ascendancy}</td>
+                    <td data-label="Main skill">
+                      <span class="gem">{build.core[0]}</span>
+                    </td>
+                    <td class="num" data-label="Online">{build.online}</td>
+                    <td data-label="Rotation">{build.buttons}</td>
+                    <td data-label="League start">{build.leagueStart}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="builds">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">Tier list</p>
+          <h2>The best Duelist builds for patch 1.0</h2>
+        </div>
+        <p>
+          Sorted by how well each one works as a first character. Every card opens a full guide with gems,
+          passives and the leveling route.
+        </p>
+      </div>
+      <div class="card-grid">
+        {builds.map((build) => <BuildCard build={build} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mechanics">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">Class basics</p>
+          <h2>How the Duelist plays: stances, Parry and Buried Blades</h2>
+        </div>
+        <p>
+          The class has more moving parts than anything else at launch. You do not need to master all of
+          them, but every guide on this site assumes you know these.
+        </p>
+      </div>
+
+      <h3 class="sub">Three stances, one loop</h3>
+      <StanceGrid />
+
+      <div class="basics">
+        <article class="panel">
+          <h4><Icon name="shield" size={18} /> Parry and Parried</h4>
+          <p>
+            Land a Parry and the enemy is <strong>Parried</strong>: for 2 seconds it takes 50% more Attack
+            damage and cannot evade. <span class="gem">Engage</span> consumes Parried for an explosion and up
+            to three Frenzy Charges; <span class="gem">Bloodied Blade</span> consumes it for a bleeding
+            explosion. Parry needs a buckler or targe, or a one-handed sword in your off hand.
+          </p>
+          <a href="/duelist-guide/">Parry in depth</a>
+        </article>
+        <article class="panel">
+          <h4><Icon name="bolt" size={18} /> Buried Blades</h4>
+          <p>
+            <span class="gem">Earthrend</span>, <span class="gem">Blade Plunge</span> and <span class="gem">Rain of Steel</span> leave swords in the ground, up to ten for eight seconds. <span class="gem">Charged Slash</span> and <span class="gem">Blade Conduit</span> charge them with lightning, and <span class="gem">Blade Plunge</span> detonates the lot.
+          </p>
+          <a href="/duelist-skills/">Every sword skill</a>
+        </article>
+        <article class="panel">
+          <h4><Icon name="users" size={18} /> Frenzy Charges</h4>
+          <p>
+            Duelist skills spend Frenzy Charges to skip their setup. Spend one and <span class="gem">Bloodied Blade</span> or <span class="gem">Sand Scour</span> lands you in Blood or Sand Stance with no Parry or heavy stun needed. <span class="gem">Engage</span> and <span class="gem">Rending Dash</span> hand them out.
+          </p>
+          <a href="/duelist-leveling/">Charges while leveling</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="guides">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">Library</p>
+          <h2>Duelist guides</h2>
+        </div>
+        <p>One page per topic. Start with the class guide if the stances above are new to you.</p>
+      </div>
+      <div class="card-grid">
+        {GUIDES.map((guide) => <GuideCard guide={guide} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="narrow">
+      <Faq items={faq} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---------- hero ---------- */
+
+  .hero {
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    background:
+      radial-gradient(720px 420px at 85% 10%, rgba(216, 169, 74, 0.09), transparent 65%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.022), transparent 70%);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .hero__copy h1 {
+    margin-top: 0.9rem;
+  }
+
+  .hero__lead {
+    max-width: 62ch;
+    margin-top: 1.2rem;
+    font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.2rem);
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.7rem;
+  }
+
+  .hero__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem 2rem;
+    margin: 2.1rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .hero__facts dt {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .hero__facts dd {
+    margin: 0.25rem 0 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  /* ---------- stance dial ---------- */
+
+  .dial {
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: 1.4rem;
+    padding: 2rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background:
+      radial-gradient(260px 260px at 50% 38%, rgba(216, 169, 74, 0.08), transparent 70%),
+      var(--bg-2);
+  }
+
+  .dial__ring {
+    position: relative;
+  }
+
+  .dial__ring::after {
+    content: '';
+    position: absolute;
+    inset: -14%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(216, 169, 74, 0.14), transparent);
+    z-index: -1;
+  }
+
+  .dial__caption {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    font-size: 0.93rem;
+    color: var(--ink-2);
+  }
+
+  .dial__title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-2);
+  }
+
+  .dial__row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .dial__row b {
+    color: var(--ink);
+  }
+
+  .dial__caption a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .dot--ready {
+    background: var(--ready);
+  }
+
+  .dot--sand {
+    background: var(--sand);
+  }
+
+  .dot--blood {
+    background: var(--blood);
+  }
+
+  /* ---------- quick picks ---------- */
+
+  .picks {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .picks__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pick {
+    display: grid;
+    gap: 0.1rem;
+    padding: 1.15rem 1.4rem;
+    color: inherit;
+    text-decoration: none;
+    border-left: 1px solid var(--line);
+    transition: background-color 0.15s ease;
+  }
+
+  .pick:first-child {
+    border-left: 0;
+  }
+
+  .pick:hover {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .pick__label {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-2);
+  }
+
+  .pick__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+
+  .pick__note {
+    font-size: 0.88rem;
+    color: var(--ink-3);
+  }
+
+  /* ---------- choosing ---------- */
+
+  .choose {
+    display: grid;
+    gap: 2.2rem;
+  }
+
+  .choose__text {
+    max-width: 800px;
+  }
+
+  .compare__caption {
+    margin-bottom: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--ink-3);
+  }
+
+  .compare td:nth-child(-n + 2) {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 720px) {
+    .compare td:nth-child(-n + 2) {
+      white-space: normal;
+    }
+  }
+
+  /* ---------- mechanics ---------- */
+
+  .sub {
+    margin-bottom: 1.1rem;
+  }
+
+  .basics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.4rem;
+  }
+
+  .basics h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.05rem;
+    color: var(--gold-2);
+  }
+
+  .basics p {
+    margin-top: 0.6rem;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  .basics a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.9rem;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+  }
+
+  .basics a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ---------- responsive ---------- */
+
+  @media (max-width: 1000px) {
+    .hero__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .dial {
+      max-width: 420px;
+      width: 100%;
+      margin-inline: auto;
+    }
+
+    .hero__facts {
+      grid-template-columns: repeat(2, auto);
+    }
+
+  }
+
+  @media (max-width: 760px) {
+    .picks__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pick {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .pick:first-child {
+      border-top: 0;
+    }
+
+    .basics {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .hero__facts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

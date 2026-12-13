@@ -1,0 +1,163 @@
+---
+import { GUIDES } from '../data/pages';
+import { SITE } from '../data/site';
+
+const here = Astro.url.pathname;
+const isCurrent = (path: string) =>
+  path === '/' ? here === '/' : here === path || here.startsWith(`${path.slice(0, -1)}/`);
+---
+
+<header class="hdr">
+  <div class="wrap hdr__inner">
+    <a class="brand" href="/" aria-current={isCurrent('/') ? 'page' : undefined}>
+      <svg class="brand__mark" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#1a1812"></rect>
+        <rect
+          x="1"
+          y="1"
+          width="62"
+          height="62"
+          rx="13"
+          fill="none"
+          stroke="#d8a94a"
+          stroke-opacity="0.5"></rect>
+        <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M17 17 42 42" stroke="#ece4d3" stroke-width="4.5"></path>
+          <path d="M47 47 40 52" stroke="#d8a94a" stroke-width="4.5"></path>
+          <path d="M36 36 46 46" stroke="#d8a94a" stroke-width="4"></path>
+          <path d="M47 17 22 42" stroke="#ece4d3" stroke-width="4.5"></path>
+          <path d="M17 47 24 52" stroke="#d8a94a" stroke-width="4.5"></path>
+          <path d="M28 36 18 46" stroke="#d8a94a" stroke-width="4"></path>
+        </g>
+        <circle cx="32" cy="32" r="3.2" fill="#d44b41"></circle>
+      </svg>
+      <span class="brand__text">PoE2 <b>Duelist</b> Builds</span>
+    </a>
+
+    <nav class="hdr__nav" aria-label="Guides">
+      <a href="/" aria-current={isCurrent('/') ? 'page' : undefined}>Builds</a>
+      {
+        GUIDES.map((guide) => (
+          <a href={guide.path} aria-current={isCurrent(guide.path) ? 'page' : undefined}>
+            {guide.nav}
+          </a>
+        ))
+      }
+    </nav>
+
+    <span class="hdr__patch">Patch {SITE.patch}</span>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    backdrop-filter: blur(12px) saturate(1.2);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hdr__inner {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: var(--header-h);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .brand__mark {
+    flex: none;
+    border-radius: 7px;
+  }
+
+  .brand b {
+    color: var(--gold-2);
+    font-weight: 700;
+  }
+
+  .hdr__nav {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    margin-left: auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .hdr__nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hdr__nav a {
+    padding: 0.42rem 0.7rem;
+    border-radius: 6px;
+    color: var(--ink-2);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      color 0.12s ease,
+      background-color 0.12s ease;
+  }
+
+  .hdr__nav a:hover {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .hdr__nav a[aria-current='page'] {
+    color: var(--gold-2);
+    background: var(--gold-wash);
+  }
+
+  .hdr__patch {
+    flex: none;
+    padding: 0.18rem 0.6rem;
+    border: 1px solid rgba(216, 169, 74, 0.42);
+    border-radius: 999px;
+    color: var(--gold-2);
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1000px) {
+    .hdr__inner {
+      flex-wrap: wrap;
+      row-gap: 0.2rem;
+      padding-block: 0.55rem;
+    }
+
+    .hdr__nav {
+      order: 3;
+      flex: 1 0 100%;
+      margin-left: -0.7rem;
+      padding-right: 2.5rem;
+      -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent);
+      mask-image: linear-gradient(90deg, #000 82%, transparent);
+    }
+
+    .hdr__patch {
+      margin-left: auto;
+    }
+  }
+</style>

@@ -1,0 +1,27 @@
+{
+  "name": "poe2duelistbuilds-wiki",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0",
+    "build": "astro check && astro build && node scripts/verify.mjs",
+    "build:fast": "astro build",
+    "preview": "astro preview --host 0.0.0.0",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/cinzel": "^5.2.6",
+    "astro": "^7.5.1",
+    "opentype.js": "^2.0.2",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { GUIDES } from '../data/pages';
+import { SITE } from '../data/site';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout
+  title={`Page not found | ${SITE.name}`}
+  description="That page has moved or never existed. Head back to the Duelist build list."
+  path="/404/"
+  noIndex
+>
+  <section class="lost">
+    <div class="narrow">
+      <p class="eyebrow">404</p>
+      <h1>This page parried your request</h1>
+      <p class="lost__lead">
+        The address you followed does not exist. Every guide on the site is listed below, or go straight
+        back to the <a href="/">Duelist builds</a>.
+      </p>
+      <ul class="lost__list">
+        {
+          GUIDES.map((guide) => (
+            <li>
+              <a href={guide.path}>
+                <span>{guide.linkLabel}</span>
+                <Icon name="arrow" size={16} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn" href="/">All Duelist builds</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lost {
+    padding-block: clamp(3rem, 2rem + 5vw, 6rem) 5rem;
+  }
+
+  .lost h1 {
+    margin-top: 0.8rem;
+  }
+
+  .lost__lead {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  .lost__list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 1.8rem 0 2rem;
+  }
+
+  .lost__list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--bg-2);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .lost__list a:hover {
+    border-color: rgba(216, 169, 74, 0.5);
+    color: var(--gold-2);
+  }
+
+  @media (max-width: 620px) {
+    .lost__list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,19 @@
+---
+interface Props {
+  kind?: 'note' | 'tip' | 'warn' | 'blood' | 'ready';
+  label?: string;
+}
+const { kind = 'note', label } = Astro.props;
+const defaults: Record<string, string> = {
+  note: 'Note',
+  tip: 'League-start tip',
+  warn: 'Heads-up',
+  blood: 'Bleed',
+  ready: 'Stance',
+};
+---
+
+<aside class:list={['callout', kind !== 'note' && `callout--${kind}`]}>
+  <span class="callout__label">{label ?? defaults[kind]}</span>
+  <slot />
+</aside>

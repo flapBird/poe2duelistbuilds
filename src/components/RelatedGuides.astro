@@ -1,0 +1,45 @@
+---
+import type { Guide } from '../data/pages';
+import { getGuides } from '../data/pages';
+import GuideCard from './GuideCard.astro';
+
+interface Props {
+  /** Slugs of the pages to show. Defaults to none. */
+  slugs: string[];
+  title?: string;
+}
+const { slugs, title = 'Related guides' } = Astro.props;
+const guides = getGuides(slugs);
+---
+
+{
+  guides.length > 0 && (
+    <section class="related" aria-labelledby="related-title">
+      <div class="related__head">
+        <h2 id="related-title">{title}</h2>
+        <p>Keep reading: the mechanics these builds are built on.</p>
+      </div>
+      <div class="card-grid">
+        {guides.map((guide: Guide) => (
+          <GuideCard guide={guide} />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .related {
+    padding-block: 0 4rem;
+  }
+
+  .related__head {
+    margin-bottom: 1.4rem;
+  }
+
+  .related__head p {
+    margin-top: 0.4rem;
+    color: var(--ink-3);
+    font-size: 0.95rem;
+  }
+</style>

@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# local tooling
+.wrangler/
+.DS_Store
+*.log
+
+# env
+.env
+.env.*
+!.env.example
+
+# scratch research notes (not part of the site)
+research/
