@@ -54,9 +54,11 @@ export interface ArticleInput {
   updated: string;
   /** Optional section list, mirroring the table of contents. */
   sections?: { text: string; id: string }[];
+  /** Absolute URL of another image for the page, such as its emblem. */
+  image?: string;
 }
 
-export function articleSchema({ headline, description, path, updated, sections }: ArticleInput) {
+export function articleSchema({ headline, description, path, updated, sections, image }: ArticleInput) {
   const url = new URL(path, SITE.url).href;
   return {
     '@context': 'https://schema.org',
@@ -71,7 +73,10 @@ export function articleSchema({ headline, description, path, updated, sections }
     dateModified: updated,
     author: publisher(),
     publisher: publisher(),
-    image: [new URL(`/og/${path.replaceAll('/', '') || 'home'}.png`, SITE.url).href],
+    image: [
+      new URL(`/og/${path.replaceAll('/', '') || 'home'}.png`, SITE.url).href,
+      ...(image ? [image] : []),
+    ],
     articleSection: sections?.map((section) => section.text),
   };
 }

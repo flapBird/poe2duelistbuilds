@@ -42,6 +42,7 @@ const allSchema = [
     path: guide.path,
     updated: SITE.updated,
     sections: toc,
+    image: emblem ? new URL(emblem.src, SITE.url).href : undefined,
   }),
   ...(faq.length > 0 ? [faqSchema(faq)] : []),
   ...schema,
