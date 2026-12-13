@@ -70,13 +70,16 @@ for (const file of htmlFiles) {
   for (const [label, pattern] of [
     ['<title>', /<title>[^<]+<\/title>/],
     ['meta description', /<meta name="description" content="[^"]+"/],
-    ['canonical link', /<link rel="canonical" href="[^"]+"/],
     ['OG image', /<meta property="og:image" content="[^"]+"/],
   ]) {
     if (!pattern.test(head)) fail(file, `missing ${label}`);
   }
 
-  if (!/noindex/.test(head)) {
+  // A noindex page states no canonical: the 404 is served for arbitrary paths.
+  const noIndex = /noindex/.test(head);
+  if (!noIndex && !/<link rel="canonical" href="[^"]+"/.test(head)) fail(file, 'missing canonical link');
+
+  if (!noIndex) {
     const canonical = head.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
     if (canonical !== SITE + toUrl(file)) fail(file, `canonical is ${canonical}, expected ${SITE + toUrl(file)}`);
   }

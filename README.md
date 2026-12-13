@@ -31,6 +31,23 @@ npm run preview    # 预览 dist/
 
 要求 Node 22 以上。`npm run build` 会在以下情况直接失败：断链、标题数量不对、缺少 SEO 标签、重复 id、JSON-LD 无法解析、文字粘连、图片缺 `alt`、图片或 OG 图文件不存在，以及内页缺少徽章或图示。
 
+## 部署（Cloudflare Pages）
+
+纯静态输出，连 Git 仓库即可，不需要 Functions 或 Workers。Pages 项目设置：
+
+| 项 | 值 |
+|---|---|
+| Framework preset | Astro |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Root directory | `/`（仓库根目录） |
+| Node 版本 | `.nvmrc` 已固定 22，Pages 会读取 |
+| 环境变量 | 不需要 |
+
+构建机跑 `astro check` → `astro build` → `scripts/verify.mjs`，OG 图在构建时用 sharp + opentype.js 生成（Cinzel 字体转轮廓，不依赖系统字体），产物里只有 HTML/CSS/SVG/PNG。注意 `@astrojs/check` 和 `typescript` 故意放在 `dependencies` 里：如果构建环境按 production 模式装依赖，devDependencies 会被跳过，而构建命令需要类型检查。
+
+`public/_headers` 给 `/_astro/*` 设了 `immutable` 强缓存（文件名含内容哈希）。`public/robots.txt` 指向 `sitemap-index.xml`。自定义域名在 Pages 里添加 `poe2duelistbuilds.wiki` 并按提示配置 DNS；canonical、sitemap、OG 图里的域名都来自 `src/data/site.ts` 的 `url`。
+
 ## 目录
 
 ```
