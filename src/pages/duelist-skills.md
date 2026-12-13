@@ -133,7 +133,7 @@ Spirit gems reserve Spirit for a permanent effect. Five of them sit on the sword
 
 | Gem | Level | Cost | What it does |
 |---|---|---|---|
-| `Herald of Blood` | 10 | Spirit | 10% to 26% increased Magnitude of Bleeding you inflict |
+| `Herald of Blood` | 10 | 30 Spirit | 10% to 26% increased Magnitude of Bleeding you inflict |
 | `Arcane Parry` | 10 | 30 Spirit | Charges Parry over time. Fully imbued in 4 seconds, it adds 4 metres of Parry range and an Arcane Wave that inflicts Parried in a 4-metre radius |
 | `Seething Metal` | 10 | 30 Spirit | Turns nearby Buried Blades into floating swords that fire when you act from Ready Stance |
 | `War Banner` | 10 | Spirit | A banner you plant for 100 Glory. Lasts 10 seconds |
