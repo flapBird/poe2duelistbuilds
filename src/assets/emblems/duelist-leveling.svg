@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <radialGradient id="em-glow" cx="58%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#ddb95f" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#ddb95f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="240" cy="240" r="236" fill="url(#em-glow)"/>
+  <circle cx="240" cy="240" r="222" stroke="#d8a94a" stroke-opacity=".38" stroke-width="2"/>
+  <circle cx="240" cy="240" r="206" stroke="#ece4d3" stroke-opacity=".12" stroke-width="1.5"/>
+  <path d="M70 97.3A222 222 0 0 1 410 97.3" stroke="#ddb95f" stroke-width="4" stroke-linecap="round"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="120" cy="132" r="22" stroke="#ddb95f" stroke-width="3.5" stroke-opacity=".85"/>
+    <path d="M120 96V84M120 180V168M84 132H72M168 132H156M95 107 86 98M155 107 164 98M95 157 86 166M155 157 164 166" stroke="#ddb95f" stroke-width="3" stroke-opacity=".7"/>
+    <path d="M92 388 196 204 238 258 318 132 392 388Z" fill="#ece4d3" fill-opacity=".06" stroke="#ece4d3" stroke-width="5"/>
+    <path d="M294 166 308 158 322 168 336 162" stroke="#ddb95f" stroke-width="3.5"/>
+    <path d="M318 132V96" stroke="#d8a94a" stroke-width="4"/>
+    <path d="M318 98 356 107 318 118Z" fill="#ddb95f"/>
+    <path d="M106 384C170 380 156 342 212 334S256 300 292 266" stroke="#d8a94a" stroke-width="5" stroke-dasharray="14 12"/>
+    <g fill="#ddb95f" stroke="#0f0e0b" stroke-width="3">
+      <circle cx="162" cy="360" r="9"/>
+      <circle cx="212" cy="334" r="9"/>
+      <circle cx="256" cy="300" r="9"/>
+      <circle cx="292" cy="266" r="9"/>
+    </g>
+  </g>
+</svg>

@@ -155,9 +155,14 @@ The [Cyclone build](/cyclone/) runs `Manifold Master` with `Determination` on th
 
 With four points from the campaign, spend them in this order:
 
-1. `Manifold Master`, and take `Determination` on your sword set
-2. `Formative Years`, for `Blood of the Arena` unless you are built around blades or sand
-3. `Traditions of Combat`, for `Karui Artefacts`
-4. `Defensive Styles`, last, once you know what is killing you
+<figure class="diagram flow flow--cols-4 diagram--sand">
+<ol>
+<li><span class="flow__n">1</span><strong><code>Manifold Master</code></strong> <span>Third weapon set, and the <code>Determination</code> mastery on your sword set</span></li>
+<li><span class="flow__n">2</span><strong><code>Formative Years</code></strong> <span><code>Blood of the Arena</code>, unless you are built around blades or sand</span></li>
+<li><span class="flow__n">3</span><strong><code>Traditions of Combat</code></strong> <span><code>Karui Artefacts</code>, for the Life</span></li>
+<li><span class="flow__n">4</span><strong><code>Defensive Styles</code></strong> <span>Last, once you know what is killing you</span></li>
+</ol>
+<figcaption>The point order for a first Master-at-Arms.</figcaption>
+</figure>
 
 If you would rather see both Duelist ascendancies side by side, the [ascendancy comparison](/duelist-ascendancy/) puts every node on one page.

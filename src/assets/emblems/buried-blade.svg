@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <radialGradient id="em-glow" cx="50%" cy="46%" r="54%">
+      <stop offset="0" stop-color="#86b4e3" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#86b4e3" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="240" cy="240" r="236" fill="url(#em-glow)"/>
+  <circle cx="240" cy="240" r="222" stroke="#d8a94a" stroke-opacity=".38" stroke-width="2"/>
+  <circle cx="240" cy="240" r="206" stroke="#ece4d3" stroke-opacity=".12" stroke-width="1.5"/>
+  <path d="M70 97.3A222 222 0 0 1 410 97.3" stroke="#86b4e3" stroke-width="4" stroke-linecap="round"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104 352H376" stroke="#d8a94a" stroke-width="4" stroke-opacity=".8"/>
+    <path d="M128 366 112 366M352 366 368 366M150 380 138 380M330 380 342 380" stroke="#d8a94a" stroke-width="3" stroke-opacity=".35"/>
+    <!-- two smaller swords behind the main one -->
+    <g stroke-width="3.5">
+      <path d="M140 280V300" stroke="#d8a94a" stroke-width="5"/>
+      <path d="M128 304H152" stroke="#d8a94a" stroke-width="5"/>
+      <path d="M134 308H146L143 352H137Z" fill="#ece4d3" fill-opacity=".1" stroke="#ece4d3" stroke-opacity=".7"/>
+      <path d="M137 352H143L140 386Z" fill="#ece4d3" fill-opacity=".04" stroke="#ece4d3" stroke-opacity=".3"/>
+      <path d="M340 280V300" stroke="#d8a94a" stroke-width="5"/>
+      <path d="M328 304H352" stroke="#d8a94a" stroke-width="5"/>
+      <path d="M334 308H346L343 352H337Z" fill="#ece4d3" fill-opacity=".1" stroke="#ece4d3" stroke-opacity=".7"/>
+      <path d="M337 352H343L340 386Z" fill="#ece4d3" fill-opacity=".04" stroke="#ece4d3" stroke-opacity=".3"/>
+    </g>
+    <!-- the planted sword: the tip keeps going below the ground line -->
+    <path d="M240 116V152" stroke="#d8a94a" stroke-width="8"/>
+    <circle cx="240" cy="110" r="8" fill="#d8a94a"/>
+    <path d="M194 158H286" stroke="#d8a94a" stroke-width="8"/>
+    <path d="M230 352H250L240 412Z" fill="#ece4d3" fill-opacity=".05" stroke="#ece4d3" stroke-opacity=".45" stroke-width="4"/>
+    <path d="M224 162H256L250 352H230Z" fill="#ece4d3" fill-opacity=".12" stroke="#ece4d3" stroke-width="4.5"/>
+    <path d="M240 168V344" stroke="#ece4d3" stroke-opacity=".5" stroke-width="2"/>
+    <!-- lightning charging the blade -->
+    <path d="M138 124 168 168 152 172 198 218 224 212" stroke="#86b4e3" stroke-width="4.5"/>
+    <path d="M342 124 312 168 328 172 282 218 256 212" stroke="#86b4e3" stroke-width="4.5"/>
+    <path d="M216 196 210 188M220 232 212 240M264 196 270 188M260 232 268 240" stroke="#86b4e3" stroke-width="3" stroke-opacity=".8"/>
+    <path d="M186 236c0 0-7 12-7 18a7 7 0 0 0 14 0c0-6-7-18-7-18Z" fill="#86b4e3" fill-opacity=".8"/>
+    <path d="M294 236c0 0-7 12-7 18a7 7 0 0 0 14 0c0-6-7-18-7-18Z" fill="#86b4e3" fill-opacity=".8"/>
+  </g>
+</svg>

@@ -13,6 +13,15 @@ You pick your Duelist ascendancy when you finish the **Trial of the Sekhemas** i
 
 The **Trial of Chaos** in Act 3, unlocked by Xyclucian the Chimera, grants two more. That gives you four points by the end of Act 3. All eight come from four sets of two, the rest in the endgame trials.
 
+<figure class="diagram timeline diagram--sand">
+<ol>
+<li><span class="timeline__mark">Act 2</span><strong>Trial of the Sekhemas</strong> <span>Two points, and the moment you pick Knight or Master-at-Arms. Unlocked by Balbala the Traitor</span></li>
+<li><span class="timeline__mark">Act 3</span><strong>Trial of Chaos</strong> <span>Two more, for four from the campaign. Unlocked by Xyclucian the Chimera</span></li>
+<li><span class="timeline__mark">Maps</span><strong>Endgame trials</strong> <span>Two points at a time, until you hold all eight</span></li>
+</ol>
+<figcaption>Where a Duelist's eight ascendancy points come from.</figcaption>
+</figure>
+
 One detail from launch week: hotfix 4 on December 12 made it possible to unallocate the Master-at-Arms **Manifold Master** passive. If you took it and want your points back, you can now take them.
 
 ## Knight vs Master-at-Arms at a glance

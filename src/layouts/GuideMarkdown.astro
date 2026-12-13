@@ -40,7 +40,7 @@ function prepareTable(table: string): string {
     labelled = table.replace(/<tr(?:\s[^>]*)?>([\s\S]*?)<\/tr>/g, (row, rowCells: string) => {
       if (!rowCells.includes('<td')) return row;
       let column = 0;
-      return row.replace(/<td(\s[^>]*)?>([\s\S]*?)<\/td>/g, (cell, attrs: string | undefined, content: string) => {
+      return row.replace(/<td(\s[^>]*)?>([\s\S]*?)<\/td>/g, (_cell, attrs: string | undefined, content: string) => {
         const label = headers[column++];
         const short = plainText(content).length <= 10 ? ' class="cell--short"' : '';
         return `<td${attrs ?? ''}${short}${label ? ` data-label="${escapeAttr(label)}"` : ''}>${content}</td>`;

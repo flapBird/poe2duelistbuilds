@@ -68,14 +68,14 @@ The [bleed build guide](/duelist-bleed-build/) turns these into a rotation.
 
 **Buried Blades** are swords left standing in the ground. Up to ten can be active, and each lasts 8 seconds.
 
-| Step | Skills |
-|---|---|
-| Bury | `Earthrend`, `Blade Plunge`, `Rain of Steel` |
-| Charge with lightning | `Charged Slash`, `Blade Conduit` |
-| Detonate | `Blade Plunge` |
-| Animate | `Seething Metal` (spirit gem) |
-
-A charged blade converts fully to Lightning damage and zaps up to three enemies within 3.5 metres. `Blade Plunge` detonates every blade in reach, and channelling it longer doubles its damage.
+<figure class="diagram flow diagram--ready">
+<ol>
+<li><span class="flow__n">1</span><strong>Bury</strong> <span><code>Earthrend</code>, <code>Blade Plunge</code> and <code>Rain of Steel</code> leave blades standing in the ground</span></li>
+<li><span class="flow__n">2</span><strong>Charge</strong> <span>Hit a blade with a lightning beam from <code>Charged Slash</code> or <code>Blade Conduit</code>. It converts fully to Lightning damage and zaps up to three enemies within 3.5 metres</span></li>
+<li><span class="flow__n">3</span><strong>Detonate</strong> <span><code>Blade Plunge</code> sets off every blade in reach. Channel it longer to double the damage</span></li>
+</ol>
+<figcaption>The Buried Blade loop. <code>Seething Metal</code>, a spirit gem, animates nearby blades instead.</figcaption>
+</figure>
 
 <aside class="callout callout--ready">
 <span class="callout__label">From Ready Stance</span>

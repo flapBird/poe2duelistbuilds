@@ -40,6 +40,18 @@ Stances are the Duelist's core mechanic. You do not pick a stance from a menu. Y
 
 **Blood Stance and Sand Stance** are upgrades to the same channel. The skill you held checks what it just consumed. `Bloodied Blade` puts you in Blood Stance if it consumed Parried or spent a Frenzy Charge. `Sand Scour` puts you in Sand Stance if it heavy-stunned an enemy or spent a Frenzy Charge.
 
+<figure class="diagram stance-map">
+<ol>
+<li class="stance-map__ready"><strong><span class="chip chip--ready">Ready</span></strong> <span>Hold <code>Bloodied Blade</code> or <code>Sand Scour</code> after using it. Every sword skill gets a stronger version</span></li>
+<li class="stance-map__to-blood"><span>Parried, or a Frenzy Charge, consumed by <code>Bloodied Blade</code>. Then hold it</span></li>
+<li class="stance-map__blood"><strong><span class="chip chip--blood">Blood</span></strong> <span>Your hits Bleed, and skills gain blood waves</span></li>
+<li class="stance-map__mid" aria-hidden="true">or</li>
+<li class="stance-map__to-sand"><span>A Heavy Stun, or a Frenzy Charge, from <code>Sand Scour</code>. Then hold it</span></li>
+<li class="stance-map__sand"><strong><span class="chip chip--sand">Sand</span></strong> <span>Sand disks fly out from your skills</span></li>
+</ol>
+<figcaption>Stances are not picked from a menu. The skill you hold checks what it just did, and that decides where you land.</figcaption>
+</figure>
+
 Every sword skill reacts to Ready Stance in its own way. These are the ones you meet first:
 
 | Skill | From Ready Stance |
@@ -79,6 +91,16 @@ Parried is a resource. Three Duelist skills consume it for a bonus effect:
 | `Gladiator's Prowess` | Causes a Bleeding explosion |
 
 Two rules keep this from looping forever. Consuming a debuff makes the enemy immune to that debuff for 1 second, and only one consumption benefit can happen at a time.
+
+<figure class="diagram flow flow--cols-4 diagram--ready">
+<ol>
+<li><span class="flow__n">1</span><strong><code>Parry</code></strong> <span>Ready your buckler, targe or off-hand sword. The next hit is turned aside</span></li>
+<li><span class="flow__n">2</span><strong>Parried</strong> <span>The attacker takes 50% more Attack damage and cannot evade. 2 seconds</span></li>
+<li><span class="flow__n">3</span><strong>Payoff</strong> <span><code>Engage</code>, <code>Bloodied Blade</code> or <code>Gladiator's Prowess</code> consume it for an explosion</span></li>
+<li><span class="flow__n">4</span><strong>Frenzy Charge</strong> <span><code>Engage</code> grants 1 to 3. Spend one on a stance skill to skip the Parry next time</span></li>
+</ol>
+<figcaption>Parry is a loop, and the Frenzy Charge is its shortcut.</figcaption>
+</figure>
 
 <aside class="callout callout--warn">
 <span class="callout__label">Heads-up</span>

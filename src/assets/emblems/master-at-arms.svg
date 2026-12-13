@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <radialGradient id="em-glow" cx="50%" cy="56%" r="52%">
+      <stop offset="0" stop-color="#ddb95f" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#ddb95f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="240" cy="240" r="236" fill="url(#em-glow)"/>
+  <circle cx="240" cy="240" r="222" stroke="#d8a94a" stroke-opacity=".38" stroke-width="2"/>
+  <circle cx="240" cy="240" r="206" stroke="#ece4d3" stroke-opacity=".12" stroke-width="1.5"/>
+  <path d="M70 97.3A222 222 0 0 1 410 97.3" stroke="#ddb95f" stroke-width="4" stroke-linecap="round"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-60 240 380)">
+      <path d="M240 380V186" stroke="#d8a94a" stroke-width="4"/>
+      <path d="M240 148 256 192Q240 210 224 192Z" fill="#ece4d3" fill-opacity=".1" stroke="#ece4d3" stroke-width="4"/>
+    </g>
+    <g transform="rotate(60 240 380)">
+      <path d="M240 380V186" stroke="#d8a94a" stroke-width="4"/>
+      <path d="M240 148 256 192Q240 210 224 192Z" fill="#ece4d3" fill-opacity=".1" stroke="#ece4d3" stroke-width="4"/>
+    </g>
+    <g transform="rotate(-30 240 380)">
+      <path d="M240 380V100" stroke="#d8a94a" stroke-width="5"/>
+      <path d="M237 108Q204 96 180 96Q172 134 184 168Q212 160 237 150Z" fill="#ece4d3" fill-opacity=".1" stroke="#ece4d3" stroke-width="4"/>
+    </g>
+    <g transform="rotate(30 240 380)">
+      <path d="M240 380V100" stroke="#d8a94a" stroke-width="5"/>
+      <path d="M243 108Q276 96 300 96Q308 134 296 168Q268 160 243 150Z" fill="#ece4d3" fill-opacity=".1" stroke="#ece4d3" stroke-width="4"/>
+    </g>
+    <path d="M230 352 240 92 250 352Z" fill="#ece4d3" fill-opacity=".08" stroke="#ece4d3" stroke-width="5"/>
+    <path d="M240 338V112" stroke="#d8a94a" stroke-width="2.5"/>
+    <path d="M212 352H268" stroke="#d8a94a" stroke-width="8"/>
+    <circle cx="240" cy="380" r="18" fill="#d8a94a"/>
+    <circle cx="240" cy="380" r="7" fill="#0f0e0b"/>
+  </g>
+</svg>

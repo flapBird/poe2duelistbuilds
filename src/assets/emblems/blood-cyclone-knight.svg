@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <radialGradient id="em-glow" cx="56%" cy="58%" r="56%">
+      <stop offset="0" stop-color="#d44b41" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#d44b41" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="240" cy="240" r="236" fill="url(#em-glow)"/>
+  <circle cx="240" cy="240" r="222" stroke="#d8a94a" stroke-opacity=".38" stroke-width="2"/>
+  <circle cx="240" cy="240" r="206" stroke="#ece4d3" stroke-opacity=".12" stroke-width="1.5"/>
+  <path d="M70 97.3A222 222 0 0 1 410 97.3" stroke="#d44b41" stroke-width="4" stroke-linecap="round"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- the banner: Knight with the Vaal Standard -->
+    <path d="M128 150V392" stroke="#d8a94a" stroke-width="6"/>
+    <path d="M128 108 139 138 128 150 117 138Z" fill="#d8a94a"/>
+    <path d="M128 170H214" stroke="#d8a94a" stroke-width="5"/>
+    <path d="M133 174H210V282L190 266 172 282 154 266 133 278Z" fill="#d44b41" fill-opacity=".3" stroke="#ece4d3" stroke-width="4.5"/>
+    <circle cx="171" cy="218" r="17" stroke="#d8a94a" stroke-width="3.5"/>
+    <path d="M171 209V227M162 218H180" stroke="#d8a94a" stroke-width="3"/>
+    <!-- the blood field the spin passes over -->
+    <ellipse cx="300" cy="386" rx="94" ry="14" fill="#d44b41" fill-opacity=".32" stroke="#d44b41" stroke-width="3"/>
+    <path d="M236 390c0 0-6 10-6 15a6 6 0 0 0 12 0c0-5-6-15-6-15Z" fill="#d44b41"/>
+    <path d="M356 392c0 0-6 10-6 15a6 6 0 0 0 12 0c0-5-6-15-6-15Z" fill="#d44b41" fill-opacity=".7"/>
+    <!-- the spin -->
+    <g transform="translate(300 292) scale(0.62) translate(-240 -240)">
+      <path d="M240 118C322 118 364 170 356 232" stroke="#ece4d3" stroke-width="11"/>
+      <path d="M240 174C286 174 306 204 302 240" stroke="#d44b41" stroke-width="6"/>
+      <path d="M347 226 365 226 356 286Z" fill="#d8a94a"/>
+    </g>
+    <g transform="translate(300 292) scale(0.62) translate(-240 -240) rotate(120 240 240)">
+      <path d="M240 118C322 118 364 170 356 232" stroke="#ece4d3" stroke-width="11"/>
+      <path d="M240 174C286 174 306 204 302 240" stroke="#d44b41" stroke-width="6"/>
+      <path d="M347 226 365 226 356 286Z" fill="#d8a94a"/>
+    </g>
+    <g transform="translate(300 292) scale(0.62) translate(-240 -240) rotate(240 240 240)">
+      <path d="M240 118C322 118 364 170 356 232" stroke="#ece4d3" stroke-width="11"/>
+      <path d="M240 174C286 174 306 204 302 240" stroke="#d44b41" stroke-width="6"/>
+      <path d="M347 226 365 226 356 286Z" fill="#d8a94a"/>
+    </g>
+    <circle cx="300" cy="292" r="17" stroke="#d8a94a" stroke-opacity=".5" stroke-width="2"/>
+    <circle cx="300" cy="292" r="8" fill="#d8a94a"/>
+    <!-- blood waves thrown off the spin -->
+    <path d="M372 236c0 0-7 12-7 18a7 7 0 0 0 14 0c0-6-7-18-7-18Z" fill="#d44b41"/>
+    <path d="M228 250c0 0-6 10-6 15a6 6 0 0 0 12 0c0-5-6-15-6-15Z" fill="#d44b41" fill-opacity=".75"/>
+    <path d="M318 192c0 0-5 9-5 13a5 5 0 0 0 10 0c0-4-5-13-5-13Z" fill="#d44b41" fill-opacity=".55"/>
+  </g>
+</svg>

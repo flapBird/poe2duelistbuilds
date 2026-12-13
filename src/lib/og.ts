@@ -17,6 +17,11 @@ export interface OgInput {
   title: string;
   /** Only the homepage passes this; it switches to the hero layout. */
   subtitle?: string;
+  /**
+   * Inner markup of a page emblem from src/assets/emblems, without its outer <svg>. When given
+   * it replaces the generic swords ring, and the title wraps narrower to leave room for it.
+   */
+  emblem?: string;
 }
 
 const WIDTH = 1200;
@@ -24,6 +29,9 @@ const HEIGHT = 630;
 const MARGIN = 84;
 /** Keeps three-line titles clear of the emblem in the bottom-right corner. */
 const TITLE_WIDTH = 872;
+const TITLE_WIDTH_BESIDE_EMBLEM = 690;
+/** Page emblems are 480 units square; this is where one sits on the card. */
+const EMBLEM = { x: 810, y: 135, size: 360 };
 
 const C = {
   bg: '#0f0e0b',
@@ -108,8 +116,8 @@ function background(): string {
     <rect x="800" y="0" width="400" height="4" fill="${C.blood}"/>`;
 }
 
-/** Crossed swords inside a three-part ring, one segment per stance. */
-function emblem(cx: number, cy: number): string {
+/** Crossed swords inside a three-part ring, one segment per stance. Used by the homepage. */
+function genericEmblem(cx: number, cy: number): string {
   const r = 86;
   const arc = 158;
   const rest = 2 * Math.PI * r - arc;
@@ -140,9 +148,16 @@ function footer(font: Font): string {
   return `${bars}<g fill="${C.ink2}">${outline(font, 'poe2duelistbuilds.wiki', MARGIN, 588, 26, 0.04)}</g>`;
 }
 
-export function renderOgSvg({ kicker, title, subtitle }: OgInput): string {
+/** Nests a 480x480 emblem markup at the card position reserved for it. */
+function pageEmblem(markup: string): string {
+  const scale = EMBLEM.size / 480;
+  return `<g transform="translate(${EMBLEM.x} ${EMBLEM.y}) scale(${scale})">${markup}</g>`;
+}
+
+export function renderOgSvg({ kicker, title, subtitle, emblem }: OgInput): string {
   const { bold, semibold } = loadFonts();
   const body: string[] = [];
+  const titleWidth = emblem ? TITLE_WIDTH_BESIDE_EMBLEM : TITLE_WIDTH;
 
   body.push(`<g fill="${C.gold}">${outline(semibold, kicker.toUpperCase(), MARGIN, 112, 23, 0.16)}</g>`);
 
@@ -152,13 +167,13 @@ export function renderOgSvg({ kicker, title, subtitle }: OgInput): string {
       body.push(`<g fill="${C.ink2}">${outline(semibold, line, MARGIN, 328 + i * 54, 40, 0.02)}</g>`);
     });
   } else {
-    // Step the size down until the title fits in at most three lines.
-    const sizes = [82, 68, 60];
+    // Step the size down until the title fits in two lines at full size, three below that.
+    const sizes = [82, 68, 60, 52];
     let size = sizes[sizes.length - 1];
     let lines: string[] = [];
     for (const candidate of sizes) {
       size = candidate;
-      lines = wrap(bold, title, size, TITLE_WIDTH);
+      lines = wrap(bold, title, size, titleWidth);
       if (lines.length <= (candidate === 82 ? 2 : 3)) break;
     }
 
@@ -172,7 +187,7 @@ export function renderOgSvg({ kicker, title, subtitle }: OgInput): string {
     });
   }
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">${background()}${emblem(1072, 420)}${body.join('')}${footer(semibold)}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">${background()}${emblem ? pageEmblem(emblem) : genericEmblem(1072, 420)}${body.join('')}${footer(semibold)}</svg>`;
 }
 
 export async function renderOgPng(input: OgInput): Promise<Buffer> {

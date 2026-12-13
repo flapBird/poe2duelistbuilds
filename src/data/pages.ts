@@ -22,6 +22,8 @@ export interface Guide {
   summary: string;
   /** Natural-language anchor text for footer and related links. */
   linkLabel: string;
+  /** Alt text for the page emblem in src/assets/emblems/. */
+  emblemAlt: string;
   /** Slugs shown as "related guides" at the bottom of the page. */
   related: string[];
 }
@@ -40,6 +42,7 @@ export const GUIDES: Guide[] = [
     summary:
       'The exact gem to use at every level, when to swap to a two-handed sword, and where your four campaign ascendancy points come from.',
     linkLabel: 'Duelist leveling guide',
+    emblemAlt: 'Duelist leveling emblem: a winding path up a mountain to a flag',
     related: ['duelist-bleed-build', 'duelist-skills', 'duelist-ascendancy'],
   },
   {
@@ -55,6 +58,7 @@ export const GUIDES: Guide[] = [
     summary:
       'Every node on both trees, what each choice does, and a straight answer on which ascendancy fits bleed, Cyclone and Squire playstyles.',
     linkLabel: 'Duelist ascendancy comparison',
+    emblemAlt: 'Duelist ascendancy emblem: two shields, one with a banner and one with crossed swords',
     related: ['master-at-arms', 'knight-build', 'duelist-guide'],
   },
   {
@@ -70,6 +74,7 @@ export const GUIDES: Guide[] = [
     summary:
       'The safest league start: core gems by level 14, no Parry timing, and a two-button rotation that carries you into maps.',
     linkLabel: 'Duelist bleed build',
+    emblemAlt: 'Duelist bleed build emblem: a sword dripping blood',
     related: ['duelist-leveling', 'master-at-arms', 'duelist-skills'],
   },
   {
@@ -85,6 +90,7 @@ export const GUIDES: Guide[] = [
     summary:
       'A second character that wears your hand-me-downs: socketing the Squire, picking a standard, and two working setups.',
     linkLabel: 'Knight (Squire) build',
+    emblemAlt: 'Knight emblem: a banner above a shield',
     related: ['duelist-ascendancy', 'cyclone', 'duelist-leveling'],
   },
   {
@@ -100,6 +106,7 @@ export const GUIDES: Guide[] = [
     summary:
       'All 23 gems with unlock levels and what they actually do, grouped by the mechanic they feed: stances, Parry, Buried Blades or Glory.',
     linkLabel: 'Duelist skills list',
+    emblemAlt: 'Duelist skills emblem: three skill gems in blue, gold and red',
     related: ['duelist-guide', 'cyclone', 'duelist-bleed-build'],
   },
   {
@@ -115,6 +122,7 @@ export const GUIDES: Guide[] = [
     summary:
       'Exact gem numbers, how ground effects change your spin, and the Cyclone plus Worldcutter setup that clears maps with two buttons.',
     linkLabel: 'Cyclone Duelist build',
+    emblemAlt: 'Cyclone emblem: three blades spinning around a centre',
     related: ['master-at-arms', 'duelist-skills', 'duelist-leveling'],
   },
   {
@@ -130,6 +138,7 @@ export const GUIDES: Guide[] = [
     summary:
       'Three backgrounds, three Warbands, three traditions and seven Weapon Masteries, with the combos bleed, Cyclone and lightning builds want.',
     linkLabel: 'Master-at-Arms guide',
+    emblemAlt: 'Master-at-Arms emblem: a fan of swords, axes and spears',
     related: ['duelist-ascendancy', 'cyclone', 'duelist-bleed-build'],
   },
   {
@@ -145,6 +154,7 @@ export const GUIDES: Guide[] = [
     summary:
       'Start here if the class is new to you: stats, where it sits on the tree, and the five mechanics every build is built on.',
     linkLabel: 'Duelist class guide',
+    emblemAlt: 'Duelist class emblem: crossed swords ringed by three stance orbs',
     related: ['duelist-skills', 'duelist-ascendancy', 'duelist-leveling'],
   },
 ];

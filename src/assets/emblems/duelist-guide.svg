@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <radialGradient id="em-glow" cx="50%" cy="46%" r="50%">
+      <stop offset="0" stop-color="#d8a94a" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#d8a94a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="240" cy="240" r="236" fill="url(#em-glow)"/>
+  <circle cx="240" cy="240" r="222" stroke="#d8a94a" stroke-opacity=".38" stroke-width="2"/>
+  <circle cx="240" cy="240" r="206" stroke="#ece4d3" stroke-opacity=".12" stroke-width="1.5"/>
+  <path d="M70 97.3A222 222 0 0 1 410 97.3" stroke="#86b4e3" stroke-width="4" stroke-linecap="round"/>
+  <path d="M448.6 164A222 222 0 0 1 278.6 458.6" stroke="#ddb95f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M201.4 458.6A222 222 0 0 1 31.4 164" stroke="#d44b41" stroke-width="4" stroke-linecap="round"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g>
+      <path d="M166.4 326.4 326 154 153.6 313.6Z" fill="#ece4d3" fill-opacity=".1" stroke="#ece4d3" stroke-width="5"/>
+      <path d="M176 312 300 188" stroke="#d8a94a" stroke-width="2.5"/>
+      <path d="M136 296 184 344" stroke="#d8a94a" stroke-width="9"/>
+      <path d="M160 320 129 351" stroke="#d8a94a" stroke-width="10"/>
+      <circle cx="122" cy="358" r="10" fill="#d8a94a"/>
+    </g>
+    <g transform="translate(480 0) scale(-1 1)">
+      <path d="M166.4 326.4 326 154 153.6 313.6Z" fill="#ece4d3" fill-opacity=".1" stroke="#ece4d3" stroke-width="5"/>
+      <path d="M176 312 300 188" stroke="#d8a94a" stroke-width="2.5"/>
+      <path d="M136 296 184 344" stroke="#d8a94a" stroke-width="9"/>
+      <path d="M160 320 129 351" stroke="#d8a94a" stroke-width="10"/>
+      <circle cx="122" cy="358" r="10" fill="#d8a94a"/>
+    </g>
+    <circle cx="240" cy="104" r="17" fill="#86b4e3" fill-opacity=".25" stroke="#86b4e3" stroke-width="4"/>
+    <circle cx="376" cy="240" r="17" fill="#ddb95f" fill-opacity=".25" stroke="#ddb95f" stroke-width="4"/>
+    <circle cx="104" cy="240" r="17" fill="#d44b41" fill-opacity=".25" stroke="#d44b41" stroke-width="4"/>
+    <circle cx="240" cy="240" r="12" fill="#d8a94a"/>
+    <circle cx="240" cy="240" r="5" fill="#d44b41"/>
+  </g>
+</svg>

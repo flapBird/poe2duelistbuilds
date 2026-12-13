@@ -38,6 +38,17 @@ Skill gems drop as Uncut Skill Gems in tiers. The tier sets the character level 
 
 The full list with every effect is on the [skills page](/duelist-skills/).
 
+<figure class="diagram timeline">
+<ol>
+<li><span class="timeline__mark">1–15</span><strong>Act 1</strong> <span>Two one-handed swords. <code>Bloodied Blade</code>, <code>Engage</code> and <code>Charged Slash</code> from level 1, <code>Haemorrhage</code> at 6. <code>Perforate</code> and <code>Rending Dash</code> at 14 complete the bleed route</span></li>
+<li><span class="timeline__mark">16–31</span><strong>Act 2</strong> <span>Trial of the Sekhemas: your first two ascendancy points. <code>Cyclone</code> at 22 starts the Cyclone route</span></li>
+<li><span class="timeline__mark">32–45</span><strong>Act 3</strong> <span>Trial of Chaos: two more ascendancy points. <code>Blade Conduit</code> and <code>Echoing Strikes</code> at 31, <code>Worldcutter</code> at 41</span></li>
+<li><span class="timeline__mark">46–64</span><strong>Acts 4 to 6</strong> <span><code>Blood Magic</code> around level 46 fixes the mana bill. The Glory skills arrive at 52</span></li>
+<li><span class="timeline__mark">64+</span><strong>Maps</strong> <span>Four more ascendancy points from the endgame trials, and the passives that turn the leveling spec into a build</span></li>
+</ol>
+<figcaption>The campaign at a glance. Each section below expands one line.</figcaption>
+</figure>
+
 ## Act 1: levels 1 to 15
 
 The act ends with Count Geonor in Ogham Manor at area level 15. Aim to reach him at level 14 to 16.

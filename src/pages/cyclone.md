@@ -34,6 +34,15 @@ Quality gives up to 20% reduced Movement Speed Penalty while moving, which is th
 
 Cyclone in PoE2 is the same button with three different outputs. What you spin over, and which stance you start from, decides which one you get.
 
+<figure class="diagram flow flow--plain diagram--ready">
+<ol>
+<li><strong>Elemental ground</strong> <span>Cross Shocked, Chilled or Burning Ground and the spin takes on that element, gaining 50% of its damage as the matching type</span></li>
+<li><strong>Sand Stance</strong> <span>Start the channel from Sand Stance and disks fly out for the first six seconds, one every 0.33 seconds</span></li>
+<li><strong>Blood Stance or Blood Ground</strong> <span>Start from Blood Stance for six seconds of blood waves. Spin over Blood Ground to become Blood-Enhanced: Bleeding, and a wave every 0.62 seconds</span></li>
+</ol>
+<figcaption>Three inputs, one channel. The rest of this section takes them one at a time.</figcaption>
+</figure>
+
 ### The ground under you
 
 Cross an **elemental ground surface** and your spin takes on that element and applies its debuff. Shocked Ground makes it lightning, Chilled Ground cold, Burning Ground fire. An elemental Cyclone also gains 50% of its damage as the matching type.

@@ -69,6 +69,15 @@ Your job is to apply what the Squire detonates. For the spear setup, that is Ble
 
 This is the same core as the [bleed build](/duelist-bleed-build/), with a companion on top.
 
+<figure class="diagram flow diagram--blood">
+<ol>
+<li><span class="flow__n">1</span><strong>Mark</strong> <span>The Squire casts <code>Bloodhound's Mark</code> on the target</span></li>
+<li><span class="flow__n">2</span><strong>Bleed</strong> <span>Your <code>Perforate</code> stacks Bleeding, which becomes Blood Loss</span></li>
+<li><span class="flow__n">3</span><strong>Detonate</strong> <span>His <code>Blood Hunt</code> hits a target that has Blood Loss, causing a blood explosion and consuming it</span></li>
+</ol>
+<figcaption>The Squire Knight loop: you apply the damage over time, he detonates it.</figcaption>
+</figure>
+
 ### Ascendancy priorities
 
 Your route through the tree is whatever is shortest to the next node. This is the order to aim for.
@@ -123,6 +132,15 @@ The Knight's resources are worth understanding, because two of them gate your co
 **Valour** is what Glory turns into. It grants 1% more Armour and Evasion per point, with a default maximum of 40. `Honourbound` gives 4 Valour per 10 Glory consumed, so one banner fills the bar.
 
 **Honourbound** is the payoff. At maximum Valour, your Strikes consume 5 Valour each to trigger Waves of Justice. `Oathsworn` adds a random non-damaging Shrine buff for 20 seconds when it starts.
+
+<figure class="diagram flow">
+<ol>
+<li><span class="flow__n">1</span><strong>Glory</strong> <span>Build it by hitting enemies with a banner active. Knight passives add 1 every 2 seconds, 3 with <code>Lead the Crusade</code></span></li>
+<li><span class="flow__n">2</span><strong>Valour</strong> <span>Placing a banner spends 100 Glory. <code>Honourbound</code> turns each 10 Glory into 4 Valour, so one banner fills the 40-point bar</span></li>
+<li><span class="flow__n">3</span><strong>Honourbound</strong> <span>At maximum Valour your Strikes consume 5 Valour each to trigger Waves of Justice. <code>Oathsworn</code> adds a Shrine buff for 20 seconds</span></li>
+</ol>
+<figcaption>How a banner becomes damage.</figcaption>
+</figure>
 
 <aside class="callout callout--tip">
 <span class="callout__label">Rotation tip</span>

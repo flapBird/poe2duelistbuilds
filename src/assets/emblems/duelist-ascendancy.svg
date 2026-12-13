@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" fill="none">
+  <defs>
+    <radialGradient id="em-glow" cx="50%" cy="50%" r="52%">
+      <stop offset="0" stop-color="#d8a94a" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#d8a94a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="240" cy="240" r="236" fill="url(#em-glow)"/>
+  <circle cx="240" cy="240" r="222" stroke="#d8a94a" stroke-opacity=".38" stroke-width="2"/>
+  <circle cx="240" cy="240" r="206" stroke="#ece4d3" stroke-opacity=".12" stroke-width="1.5"/>
+  <path d="M70 97.3A222 222 0 0 1 410 97.3" stroke="#d8a94a" stroke-width="4" stroke-linecap="round"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M240 100 252 122 240 144 228 122Z" fill="#d8a94a"/>
+    <path d="M104 170Q170 156 236 170V250Q236 308 170 350Q104 308 104 250Z" fill="#ece4d3" fill-opacity=".06" stroke="#ece4d3" stroke-width="5"/>
+    <path d="M150 198V304" stroke="#d8a94a" stroke-width="4.5"/>
+    <path d="M153 200H208L190 223 208 246H153Z" fill="#86b4e3" fill-opacity=".3" stroke="#86b4e3" stroke-width="3.5"/>
+    <path d="M376 170Q310 156 244 170V250Q244 308 310 350Q376 308 376 250Z" fill="#ece4d3" fill-opacity=".06" stroke="#ece4d3" stroke-width="5"/>
+    <path d="M284 202 336 254M336 202 284 254" stroke="#ece4d3" stroke-width="4.5"/>
+    <path d="M280 240 298 258M340 240 322 258" stroke="#d8a94a" stroke-width="4"/>
+    <circle cx="170" cy="432" r="4" fill="#86b4e3"/>
+    <path d="M132 386Q240 434 348 386" stroke="#d8a94a" stroke-width="3.5" stroke-opacity=".7"/>
+    <circle cx="310" cy="432" r="4" fill="#ddb95f"/>
+  </g>
+</svg>

@@ -1,9 +1,11 @@
 ---
 import type { FaqItem } from '../lib/schema';
 import { articleSchema, breadcrumbSchema, faqSchema } from '../lib/schema';
+import { emblemFor } from '../lib/emblems';
 import { HOME_PATH, type Guide } from '../data/pages';
 import { SITE } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Emblem from './Emblem.astro';
 import Faq from './Faq.astro';
 import Icon from './Icon.astro';
 import RelatedGuides from './RelatedGuides.astro';
@@ -26,6 +28,8 @@ interface Props {
 }
 
 const { guide, lead, toc, readingMinutes, faq = [], schema = [] } = Astro.props;
+
+const emblem = emblemFor(guide.slug);
 
 const allSchema = [
   breadcrumbSchema([
@@ -59,14 +63,22 @@ const allSchema = [
       <span aria-current="page">{guide.nav}</span>
     </nav>
 
-    <header class="head">
-      <p class="eyebrow">{guide.group} · Patch {SITE.patch}</p>
-      <h1>{guide.h1}</h1>
-      <p class="lead">{lead}</p>
-      <div class="meta">
-        <span><Icon name="clock" size={15} /> {readingMinutes} min read</span>
-        <span>Updated <time datetime={SITE.updated}>{SITE.updatedLabel}</time></span>
+    <header class:list={['head', emblem && 'head--art']}>
+      <div class="head__text">
+        <p class="eyebrow">{guide.group} · Patch {SITE.patch}</p>
+        <h1>{guide.h1}</h1>
+        <p class="lead">{lead}</p>
+        <div class="meta">
+          <span><Icon name="clock" size={15} /> {readingMinutes} min read</span>
+          <span>Updated <time datetime={SITE.updated}>{SITE.updatedLabel}</time></span>
+        </div>
       </div>
+
+      {
+        emblem && (
+          <Emblem class="head__emblem" src={emblem} size={224} alt={guide.emblemAlt} eager />
+        )
+      }
     </header>
 
     <details class="toc-mobile">
@@ -130,6 +142,25 @@ const allSchema = [
     padding-block: 1.7rem 1.2rem;
   }
 
+  /* Text on the left, the page emblem on the right. */
+  .head--art {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .head__text {
+    max-width: 820px;
+  }
+
+  .head__emblem {
+    display: block;
+    width: 224px;
+    height: auto;
+  }
+
   .head h1 {
     margin-top: 0.7rem;
     font-size: clamp(1.9rem, 1.25rem + 2.1vw, 2.75rem);
@@ -149,7 +180,7 @@ const allSchema = [
 
   .art {
     display: grid;
-    grid-template-columns: minmax(0, 780px) 260px;
+    grid-template-columns: minmax(0, 820px) 240px;
     gap: 3.5rem;
     align-items: start;
     padding-block: 1.8rem 1rem;
@@ -196,6 +227,16 @@ const allSchema = [
   }
 
   @media (max-width: 1080px) {
+    /* Stacked: the emblem drops onto its own row after the lead and meta. */
+    .head--art {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+
+    .head__emblem {
+      width: 132px;
+    }
+
     .art {
       grid-template-columns: minmax(0, 1fr);
       gap: 0;

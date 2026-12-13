@@ -29,7 +29,7 @@ npm run build      # 类型检查 + 构建 + 产物校验（scripts/verify.mjs�
 npm run preview    # 预览 dist/
 ```
 
-要求 Node 22 以上。`npm run build` 会在断链、标题数量不对、缺少 SEO 标签、重复 id、JSON-LD 无法解析或文字粘连时直接失败。
+要求 Node 22 以上。`npm run build` 会在以下情况直接失败：断链、标题数量不对、缺少 SEO 标签、重复 id、JSON-LD 无法解析、文字粘连、图片缺 `alt`、图片或 OG 图文件不存在，以及内页缺少徽章或图示。
 
 ## 目录
 
@@ -44,10 +44,15 @@ src/
     BaseLayout.astro       <head>、页头页脚、结构化数据
     GuideMarkdown.astro    Markdown 内页外壳：自动目录、表格处理、阅读时长
   components/      页头、页脚、构筑卡片、姿态图、FAQ 等
+  assets/emblems/  原创矢量徽章（每页一枚 + 3 枚首页构筑卡片用）
+  lib/
+    emblems.ts     按 slug 取徽章
+    og.ts          社交分享图渲染（文字转轮廓，所以不依赖系统字体）
   pages/
     index.astro     首页
     *.md            8 篇内页正文
-    og/[slug].png.ts  构建时为每页生成 OG 图
+    og/[slug].png.ts  构建时为每页生成 OG 图（内嵌该页徽章）
+  styles/global.css  主题、表格、提示框、图示样式
 scripts/verify.mjs  构建后的产物校验
 ```
 
@@ -57,12 +62,14 @@ scripts/verify.mjs  构建后的产物校验
 - **行内技能名**：用行内代码标记，如 `` `Perforate` ``，会渲染成金色。
 - **提示框**：`<aside class="callout callout--tip">`，标签行与正文之间空一行，结尾单独一行 `</aside>`。可用后缀：`--tip`、`--warn`、`--blood`、`--ready`。
 - **表格**：普通 Markdown 表格即可。文字多的表格在手机上会自动变成逐条卡片。
+- **图示**：用 `<figure class="diagram ...">` + `<ol>` 写原始 HTML，样式在 `global.css` 的 diagrams 段。三种形状：`flow`（带序号和箭头的步骤链，加 `flow--loop` 画出回到第一步的虚线、加 `flow--plain` 去掉序号箭头、加 `flow--cols-4` 让四步在平板上折成 2×2）、`stance-map`（Ready 分出 Blood / Sand）、`timeline`（左侧等级或幕次、右侧里程碑）。配色在 figure 上再加 `diagram--blood|ready|sand`。手机上 `flow` 自动转为竖排、箭头朝下。
+- **徽章**：`src/assets/emblems/<slug>.svg`，内页用同名 slug 自动匹配并显示在标题区，首页卡片直接复用。新增页面时画一枚同名 SVG 即可，`alt` 写在 `pages.ts` 的 `emblemAlt`。徽章是 SVG，Astro 不做转换，由 `Emblem.astro` 输出普通 `<img>`（尺寸靠 CSS 控制，不重复生成多份文件）。
 - **改标题/描述/主词**：编辑 `src/data/pages.ts`。
 - **新增页面**：在 `pages.ts` 注册一条，新建同名 `.md`，按需在 `faqs.ts` 加 FAQ。
 
 ## 内容时效
 
-所有数值按 1.0 正式版上线时的数据撰写，主要来源为游戏内宝石文本、1.0 补丁说明与 poe2db。改动或复核内容后，同步更新 `src/data/site.ts` 里的 `updated` 和 `updatedLabel`，页面与结构化数据都会跟着变。
+所有数值按 1.0 正式版上线时的数据撰写，主要来源为游戏内宝石文本（Mobalytics 宝石页原文）、1.0 补丁说明与 poe2db。改动或复核内容后，同步更新 `src/data/site.ts` 里的 `updated` 和 `updatedLabel`，页面与结构化数据都会跟着变。
 
 ## 部署
 

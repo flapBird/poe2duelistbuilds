@@ -1,0 +1,32 @@
+---
+// Renders a plain img rather than astro:assets' Image component: the sources are SVG, which
+// Astro cannot convert, and every different size handed to Image emits another copy of the
+// same file.
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  /** Rendered size; emblems are square. */
+  size: number;
+  /** Describes the emblem when it stands on its own, empty when it is only decoration. */
+  alt: string;
+  /** For emblems above the fold, where lazy loading would delay the largest paint. */
+  eager?: boolean;
+  class?: string;
+  /** Anything else, including the `data-astro-cid-*` marker that carries the caller's scoped styles. */
+  [attribute: string]: unknown;
+}
+
+const { src, size, alt, eager = false, class: className, ...attributes } = Astro.props;
+---
+
+<img
+  {...attributes}
+  class={className}
+  src={src.src}
+  width={size}
+  height={size}
+  alt={alt}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+/>

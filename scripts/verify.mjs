@@ -3,7 +3,9 @@
 //   node scripts/verify.mjs
 //
 // Fails (exit code 1) when a page has broken internal links, more or fewer than one H1,
-// missing SEO tags, duplicate ids, unparsable JSON-LD, or words glued to inline tags.
+// missing SEO tags, duplicate ids, unparsable JSON-LD, words glued to inline tags, or an
+// image without alt text. Guide pages must also keep their emblem and at least one diagram:
+// both are written as raw HTML, which a Markdown processor change could drop without notice.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
@@ -45,6 +47,9 @@ function resolveHref(href) {
 }
 
 const INLINE = 'a|abbr|b|bdi|bdo|cite|code|data|em|i|kbd|mark|q|s|small|span|strong|sub|sup|time|u';
+/** `alt`, `alt=""` and `alt="text"` all count as present; only the last one describes the image. */
+const hasAlt = (tag) => /\salt(?:=|(?=[\s>]))/.test(tag);
+const describesImage = (tag) => /\salt="[^"]+"/.test(tag);
 const gluedAfterClose = new RegExp(`</(?:${INLINE})>[A-Za-z0-9]`, 'g');
 const gluedBeforeOpen = new RegExp(`[A-Za-z0-9]<(?:${INLINE})(?:\\s|>)`, 'g');
 
@@ -95,6 +100,25 @@ for (const file of htmlFiles) {
   for (const match of body.matchAll(gluedBeforeOpen)) {
     const at = match.index;
     fail(file, `word glued before inline tag: "${body.slice(Math.max(0, at - 30), at + 30).replace(/\s+/g, ' ')}"`);
+  }
+
+  // Every image is described, and every image and social card URL resolves to a file.
+  for (const tag of main.match(/<img\b[^>]*>/g) ?? []) {
+    if (!hasAlt(tag)) fail(file, `<img> without alt attribute: ${tag.slice(0, 60)}`);
+    const src = tag.match(/\ssrc="([^"]+)"/)?.[1];
+    if (src && src.startsWith('/') && !resolveHref(src)) fail(file, `<img> points at a missing file: ${src}`);
+  }
+  const ogImage = head.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+  if (ogImage?.startsWith(SITE) && !resolveHref(ogImage.slice(SITE.length))) {
+    fail(file, `OG image is missing from the output: ${ogImage}`);
+  }
+
+  const url = toUrl(file);
+  if (url !== '/' && url !== '/404.html') {
+    const emblem = main.match(/<img\b[^>]*class="[^"]*head__emblem[^"]*"[^>]*>/)?.[0];
+    if (!emblem) fail(file, 'guide page has no emblem in its header');
+    else if (!describesImage(emblem)) fail(file, 'header emblem has empty alt text');
+    if (!/<figure class="diagram/.test(main)) fail(file, 'guide page has no diagram figure');
   }
 
   for (const match of main.matchAll(/\shref="([^"]+)"/g)) {

@@ -1,5 +1,7 @@
 ---
 import type { Build } from '../data/builds';
+import { emblemFor, slugOfPath } from '../lib/emblems';
+import Emblem from './Emblem.astro';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -11,9 +13,13 @@ interface Props {
 
 const { build, headingLevel = 'h3', compact = false } = Astro.props;
 const Title = headingLevel;
+// A build-specific emblem if one was drawn, otherwise the emblem of the guide it links to.
+const emblem = emblemFor(build.id) ?? emblemFor(slugOfPath(build.href));
 ---
 
-<article class:list={['bcard', `bcard--${build.tone}`, build.featured && 'bcard--featured']}>
+<article
+  class:list={['bcard', `bcard--${build.tone}`, !emblem && 'bcard--plain', build.featured && 'bcard--featured']}
+>
   <div class="bcard__chips">
     <span class:list={['chip', build.ascendancy === 'Knight' ? 'chip--ready' : 'chip--sand']}>
       {build.ascendancy}
@@ -27,6 +33,12 @@ const Title = headingLevel;
       )
     }
   </div>
+
+  {
+    emblem && (
+      <Emblem class="bcard__emblem" src={emblem} size={88} alt="" />
+    )
+  }
 
   <Title class="bcard__title">
     <a href={build.href}>{build.name}</a>
@@ -62,8 +74,19 @@ const Title = headingLevel;
     --c: var(--gold);
     --wash: var(--gold-wash);
     position: relative;
-    display: flex;
-    flex-direction: column;
+    /* Chips span the top, the emblem sits beside the title and tagline, the rest runs full width. */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: repeat(6, auto) 1fr;
+    grid-template-areas:
+      'chips chips'
+      'title emblem'
+      'tagline emblem'
+      'blurb blurb'
+      'stats stats'
+      'core core'
+      'more more';
+    column-gap: 1rem;
     padding: 1.3rem 1.35rem 1.25rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -88,6 +111,19 @@ const Title = headingLevel;
     --wash: var(--ready-wash);
   }
 
+  .bcard--plain {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'chips'
+      'title'
+      'tagline'
+      'blurb'
+      'stats'
+      'core'
+      'more';
+    column-gap: 0;
+  }
+
   .bcard--featured {
     border-color: color-mix(in srgb, var(--c) 55%, var(--line));
     background: linear-gradient(180deg, var(--wash), transparent 45%), var(--bg-2);
@@ -98,13 +134,22 @@ const Title = headingLevel;
     transform: translateY(-2px);
   }
 
+  /* Decorative: the title link beside it already names the build. */
+  .bcard__emblem {
+    grid-area: emblem;
+    width: 88px;
+    height: 88px;
+  }
+
   .bcard__chips {
+    grid-area: chips;
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
   }
 
   .bcard__title {
+    grid-area: title;
     margin-top: 0.85rem;
     font-size: 1.3rem;
     line-height: 1.25;
@@ -124,6 +169,7 @@ const Title = headingLevel;
   }
 
   .bcard__tagline {
+    grid-area: tagline;
     margin-top: 0.15rem;
     color: var(--c);
     font-weight: 600;
@@ -131,6 +177,7 @@ const Title = headingLevel;
   }
 
   .bcard__blurb {
+    grid-area: blurb;
     margin-top: 0.7rem;
     color: var(--ink-2);
     font-size: 0.95rem;
@@ -138,6 +185,7 @@ const Title = headingLevel;
   }
 
   .bcard__stats {
+    grid-area: stats;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.7rem 1rem;
@@ -175,6 +223,7 @@ const Title = headingLevel;
   }
 
   .bcard__core {
+    grid-area: core;
     margin-top: 0.85rem;
     margin-bottom: 0.4rem;
     color: var(--ink-3);
@@ -182,12 +231,13 @@ const Title = headingLevel;
     line-height: 1.5;
   }
 
-  /* Pushed to the bottom of the card so rows of cards line up. */
+  /* Sits at the bottom of the card so rows of cards line up. */
   .bcard__more {
+    grid-area: more;
+    align-self: end;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    margin-top: auto;
     padding-top: 0.9rem;
     color: var(--gold-2);
     font-weight: 700;

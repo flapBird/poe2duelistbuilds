@@ -37,6 +37,16 @@ One rule to remember: **Aggravated Bleeding deals double damage**, because it tr
 
 That cap matters in play. A boss at full Life has no Blood Loss to consume, however much it is Bleeding. Let the Bleeding tick until the boss has lost some Life before you spend it.
 
+<figure class="diagram flow flow--loop flow--cols-4 diagram--blood">
+<ol>
+<li><span class="flow__n">1</span><strong><code>Perforate</code></strong> <span>The drill's rapid hits inflict Bleeding</span></li>
+<li><span class="flow__n">2</span><strong>Bleeding</strong> <span>Physical damage over time. 8 seconds on monsters</span></li>
+<li><span class="flow__n">3</span><strong>Blood Loss</strong> <span>Bleeding and other Physical damage over time pile up here, capped at the Life the target is missing</span></li>
+<li><span class="flow__n">4</span><strong><code>Rending Dash</code></strong> <span>Consumes it. The target Loses Life equal to 35% to 50% of the amount, at 10% of its maximum Life per second</span></li>
+</ol>
+<figcaption>The bleed loop. <code>Haemorrhage</code> is the accelerator: its hits Rupture Bleeding so step 2 pays out sooner. Every kill refunds a Frenzy Charge, and the loop rolls on into the next pack.</figcaption>
+</figure>
+
 ## Core skills
 
 | Skill | Level | Role | Numbers that matter |
