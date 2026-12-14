@@ -14,8 +14,9 @@ const description =
       <p class="eyebrow">Site · Legal</p>
       <h1>Privacy and analytics</h1>
       <p class="lead">
-        This is a static fan guide: no accounts, no comments, no forms, no advertising. Two analytics
-        scripts run on the live site, and both are switched off everywhere else.
+        This is a static fan guide: no accounts, no comments, no forms. A few third-party
+        scripts run on the live site and nowhere else: two analytics counters and one advertising
+        slot. All of them are switched off on localhost, previews and other test hosts.
       </p>
       <div class="meta">
         <span><Icon name="clock" size={15} /> 2 min read</span>
@@ -26,11 +27,12 @@ const description =
     <article class="prose">
       <h2>What runs on the live site</h2>
 
-      <p>Two third-party scripts are loaded on <strong>poe2duelistbuilds.wiki</strong> and its <code>www</code> host only:</p>
+      <p>Three third-party scripts are loaded on <strong>poe2duelistbuilds.wiki</strong> and its <code>www</code> host only:</p>
 
       <ul>
         <li><strong>Google Tag Manager</strong>, container <code>GTM-MLKZB85W</code>, which loads Google Analytics 4.</li>
         <li><strong>pvuv</strong>, a visitor counter loaded from <code>pvuv.ai</code> with site ID <code>3j4ogXps</code>.</li>
+        <li><strong>bauval.org</strong>, an advertising slot that fills the banner placeholders on the homepage and guides.</li>
       </ul>
 
       <h2>Google Tag Manager and Google Analytics 4</h2>
@@ -49,20 +51,31 @@ const description =
         data: IP address, browser user agent and referrer. Its own policy applies; see <a href="https://www.pvuv.ai" rel="noopener">pvuv.ai</a>.
       </p>
 
+      <h2>bauval.org advertising</h2>
+
+      <p>
+        The homepage and the guides each contain an advertising slot. On the live site only, a script
+        from <code>bauval.org</code> loads into those slots and serves banner ads. When it does, bauval.org and the
+        ad it serves may set their own cookies and collect standard request data (IP address, user agent,
+        referrer) to measure impressions and limit how often you see the same ad. We do not target ads
+        ourselves and receive no data from you directly. Their policies apply;
+        see the <a href="https://bauval.org" rel="noopener">bauval.org</a> site for details.
+      </p>
       <h2>Where the scripts do not run</h2>
 
       <p>
-        The loader checks the hostname in your browser and only injects the two scripts on the production
-        hosts. On <code>localhost</code>, <code>127.0.0.1</code>, <code>::1</code>, <code>*.local</code>,
-        private network addresses, <code>file:</code> pages and Cloudflare preview URLs, no analytics
-        script is created and no request is made to either service.
+        Each loader checks the hostname in your browser and only injects its script on the production hosts.
+        On <code>localhost</code>, <code>127.0.0.1</code>, <code>::1</code>, <code>*.local</code>,
+        private network addresses, <code>file:</code> pages and Cloudflare preview URLs, no analytics or
+        advertising script is created, the ad slot is hidden, and no request is made to any of the services.
       </p>
 
       <h2>What is not collected</h2>
 
       <p>
         There are no accounts, sign-ups, comment forms or newsletter, so the site never receives a name or an
-        email address from you. Nothing here is used for advertising, and no data is sold.
+        email address from you. The only third-party services are the analytics counters and the ad slot
+        described above; no account data is sold.
       </p>
 
       <h2>How to opt out</h2>

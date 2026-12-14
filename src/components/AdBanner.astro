@@ -1,0 +1,73 @@
+---
+// Native banner ad slot. The bauval.org tag fills `#container-…` in place.
+// As with Analytics, the loader only runs on the production hosts: local
+// development, previews and CI make no third-party ad request, and the whole
+// slot is hidden so it leaves no empty gap. The min-height reserves room so the
+// page does not jump when the creative loads.
+interface Props {
+  /** Small caption above the slot. Pass '' to hide it. */
+  label?: string;
+}
+
+const { label = 'Advertisement' } = Astro.props;
+---
+
+<aside class="ad" aria-label="Advertisement">
+  {label && <p class="ad__label">{label}</p>}
+  <div class="ad__slot">
+    <div id="container-6cfd233c6e586b69b840f7fbb2c1b33a"></div>
+  </div>
+</aside>
+
+<script is:inline>
+  (() => {
+    const container = document.getElementById('container-6cfd233c6e586b69b840f7fbb2c1b33a');
+    if (!container) return;
+    const slot = container.closest('.ad');
+
+    // Same guard as Analytics: only the live hosts load anything third-party.
+    const productionHosts = ['poe2duelistbuilds.wiki', 'www.poe2duelistbuilds.wiki'];
+    if (!productionHosts.includes(window.location.hostname)) {
+      if (slot) slot.hidden = true;
+      return;
+    }
+
+    // Idempotent: never inject the tag twice if the module re-evaluates.
+    if (container.dataset.adLoaded) return;
+    container.dataset.adLoaded = 'true';
+
+    const ad = document.createElement('script');
+    ad.async = true;
+    ad.setAttribute('fetchpriority', 'high');
+    ad.setAttribute('data-cfasync', 'false');
+    ad.src = 'https://bauval.org/21/6cfd233c6e586b69b840f7fbb2c1b33a';
+    container.appendChild(ad);
+  })();
+</script>
+
+<style>
+  .ad {
+    margin: 1.5rem 0;
+  }
+
+  .ad__label {
+    margin: 0 0 0.45rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .ad__slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+    padding: 0.5rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-2);
+  }
+</style>

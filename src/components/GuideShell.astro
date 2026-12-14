@@ -5,6 +5,7 @@ import { emblemFor } from '../lib/emblems';
 import { HOME_PATH, type Guide } from '../data/pages';
 import { SITE } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AdBanner from './AdBanner.astro';
 import Emblem from './Emblem.astro';
 import Faq from './Faq.astro';
 import Icon from './Icon.astro';
@@ -82,6 +83,10 @@ const allSchema = [
       }
     </header>
 
+    <div class="guide-ad">
+      <AdBanner />
+    </div>
+
     <details class="toc-mobile">
       <summary>On this page</summary>
       <ol>
@@ -136,6 +141,10 @@ const allSchema = [
 
   .crumbs [aria-current='page'] {
     color: var(--gold-2);
+  }
+
+  .guide-ad {
+    margin-top: 0.4rem;
   }
 
   .head {

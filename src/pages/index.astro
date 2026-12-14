@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AdBanner from '../components/AdBanner.astro';
 import BuildCard from '../components/BuildCard.astro';
 import Faq from '../components/Faq.astro';
 import GuideCard from '../components/GuideCard.astro';
@@ -135,6 +136,10 @@ const arc = (start: number, end: number) => {
       </figure>
     </div>
   </section>
+
+  <div class="wrap">
+    <AdBanner />
+  </div>
 
   <section class="picks" aria-label="Quick picks">
     <div class="wrap picks__grid">
