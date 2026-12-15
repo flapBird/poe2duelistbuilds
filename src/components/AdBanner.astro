@@ -26,8 +26,11 @@ const { label = 'Advertisement' } = Astro.props;
     const slot = container.closest('.ad');
 
     // Same guard as Analytics: only the live hosts load anything third-party.
+    // `?showad=1` is a local preview override so the creative can be checked
+    // before deploy; it changes nothing on the production hosts.
     const productionHosts = ['poe2duelistbuilds.wiki', 'www.poe2duelistbuilds.wiki'];
-    if (!productionHosts.includes(window.location.hostname)) {
+    const preview = new URLSearchParams(window.location.search).has('showad');
+    if (!preview && !productionHosts.includes(window.location.hostname)) {
       if (slot) slot.hidden = true;
       return;
     }
